@@ -334,6 +334,15 @@ try:   # 최신값을 위해 yfinance 를 먼저 시도
         except Exception:
             pass
     print(f"   - 세계 시장 지표 {got}개 (yfinance, 최신)")
+    try:   # 원/달러: FRED는 1주일가량 늦게 올라오므로 yfinance 최신값으로 뒤를 채움
+        h = yf.download("KRW=X", start=(dt.date.today() - dt.timedelta(days=40)).isoformat(), progress=False, auto_adjust=False)
+        if len(h):
+            c = h["Close"]; c = c.iloc[:, 0] if hasattr(c, "columns") else c
+            fx = series.get("원/달러 환율", []); last = fx[-1][0] if fx else ""
+            add = [[d.strftime("%Y-%m-%d"), round(float(v), 2)] for d, v in c.dropna().items() if d.strftime("%Y-%m-%d") > last]
+            if add: series["원/달러 환율"] = fx + add; print(f"   - 원/달러 최신 {len(add)}일 보충")
+    except Exception:
+        pass
 except Exception as e:
     print("   - yfinance 사용 불가:", str(e)[:80])
 pc = HERE / "prices.csv"

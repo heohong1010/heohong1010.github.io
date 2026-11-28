@@ -342,14 +342,24 @@ SYSTEM = """당신은 한국 채권시장 데일리 코멘트를 쓰는 애널�
 5. 시나리오 가능성은 숫자 확률 대신 높음/중간/낮음으로만 씁니다.
 6. 과거 사례(analogs)는 사용자가 준 사례 목록의 id 중에서만 1~3개 고릅니다. 각 사례의 시장 반응 숫자는 사이트가 데이터로 따로 계산해 보여 주므로, lesson 에는 숫자를 반복하지 말고 '무엇이 비슷하고 무엇이 다른지, 그때 어떤 흐름이었는지'를 씁니다.
 7. 채권만 보지 말고 주식·유가·환율 움직임이 채권에 준 영향(주가 급락에 따른 안전자산 수요, 유가발 물가 우려 등)도 함께 설명합니다.
-8. 웹 검색은 최대 4번, 오늘(최근 거래일) 한국·미국 금리와 원화를 움직인 원인을 확인하는 데 씁니다.
+8. 웹 검색은 최대 6번, 최근 거래일의 국고채·회사채 시장, 코스피·미국 증시 마감, 원/달러 환율, 국제유가, 미국 국채·연준 소식을 확인하는 데 씁니다.
 9. 마지막 답변에는 아래 JSON 하나만 <json>와 </json> 사이에 넣습니다. 그 밖의 글은 쓰지 않습니다.
 
 <json>
 {
- "headline": "한 줄 제목 (40자 이내)",
- "summary": "핵심 요약 2~3문장",
- "what": ["무슨 일이 있었나 (사실, 2~4개)"],
+ "headline": "오늘 시장 전체를 아우르는 한 줄 제목 (45자 이내)",
+ "summary": "전체 요약 2~3문장",
+ "key": ["오늘의 핵심 3개 (각 한 문장, 숫자 포함)"],
+ "sections": [
+  {"sector": "채권·금리|크레딧|주식|외환|원자재|해외·미국 중 하나",
+   "view": "그 시장의 오늘 흐름 한 단어 (예: 강세, 약세, 보합, 원화 강세, 금리 하락, 변동성 확대)",
+   "headline": "분야 제목 (35자 이내)", "summary": "분야 요약 2문장",
+   "points": ["주요 사실과 숫자 3~4개"],
+   "bond": "이 분야 움직임이 채권시장에 주는 의미 1~2문장 (채권·금리 분야는 생략 가능)",
+   "action": "과거 비슷한 국면을 근거로 한 대응 방향 1~2문장",
+   "watch": ["지켜볼 것 2~3개"]}
+ ],
+ "what": ["오늘 가장 큰 사건에 대해 무슨 일이 있었나 (사실, 2~4개)"],
  "why": ["시장이 그렇게 반응한 이유 (2~4개)"],
  "analogs": [{"id": "사례 id", "similar": "비슷한 점", "different": "다른 점", "lesson": "그때 흐름과 시사점"}],
  "scenarios": [{"name": "시나리오 이름", "likelihood": "높음|중간|낮음", "path": "이렇게 되면 금리·스프레드·원화는 어떻게 움직일 수 있는지", "signal": "이 시나리오로 가는지 확인할 신호"}],
@@ -358,12 +368,12 @@ SYSTEM = """당신은 한국 채권시장 데일리 코멘트를 쓰는 애널�
  "sources": [{"title": "출처 제목", "url": "https://..."}]
 }
 </json>
-holders 는 국고채 장기물, 국고채 단기물·MMF, 회사채(우량/비우량), 미국채·달러자산, 주식 중 오늘 상황과 관련 큰 3~5개를 고릅니다."""
+sections 는 채권·금리, 크레딧, 주식, 외환, 원자재, 해외·미국 6개를 이 순서대로 모두 씁니다. 각 분야의 숫자는 데이터 표나 검색으로 확인한 것만 씁니다.\nholders 는 국고채 장기물, 국고채 단기물·MMF, 회사채(우량/비우량), 미국채·달러자산, 주식 중 오늘 상황과 관련 큰 3~5개를 고릅니다."""
 
 def call_claude(key, user):
     msgs = [{"role": "user", "content": user}]
-    body = {"model": MODEL, "max_tokens": 6000, "system": SYSTEM, "messages": msgs,
-            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 4,
+    body = {"model": MODEL, "max_tokens": 12000, "system": SYSTEM, "messages": msgs,
+            "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 6,
                        "user_location": {"type": "approximate", "country": "KR", "timezone": "Asia/Seoul"}}]}
     content, usage = [], {}
     for _ in range(4):
@@ -395,7 +405,8 @@ def parse(content):
     j["sources"] = src[:10]
     ids = {e["id"] for e in EVENTS}
     j["analogs"] = [a for a in (j.get("analogs") or []) if a.get("id") in ids][:3]
-    for k in ("what", "why", "scenarios", "holders", "watch"): j[k] = j.get(k) or []
+    for k in ("what", "why", "scenarios", "holders", "watch", "key", "sections"): j[k] = j.get(k) or []
+    j["sections"] = [x for x in j["sections"] if isinstance(x, dict) and x.get("sector") and x.get("headline")]
     if not j.get("headline") or not j.get("summary"): raise RuntimeError("제목/요약이 비어 있습니다.")
     return j
 
@@ -436,6 +447,8 @@ def post_html(c, cfg, rx):
                + (f'<table><tr><th>사건 전날 대비 (금리 bp, 환율·주가 %)</th><th>이틀</th><th>1주</th><th>1개월</th><th>3개월</th></tr>{rows}</table>' if rows else "") + "</div>")
     sc = "".join(f'<div class="box"><b>{_e(s.get("name"))}</b> <span class="m">가능성 {_e(s.get("likelihood"))}</span><p>{_e(s.get("path"))}</p><p class="m">확인할 신호: {_e(s.get("signal"))}</p></div>' for s in c.get("scenarios") or [])
     ho = "".join(f'<div class="box"><b>{_e(h.get("asset"))}</b><p>{_e(h.get("view"))}</p>' + (f'<p><b>대응 방향</b> {_e(h.get("action"))}</p>' if h.get("action") else "") + f'<ul>{li(h.get("check"))}</ul></div>' for h in c.get("holders") or [])
+    secs = "".join(f'<h2>{_e(x.get("sector"))} · {_e(x.get("headline"))}</h2><p class="m">흐름: {_e(x.get("view"))}</p><p>{_e(x.get("summary"))}</p><ul>{li(x.get("points"))}</ul>'
+                   + (f'<p><b>채권시장에 주는 의미</b> {_e(x.get("bond"))}</p>' if x.get("bond") else "") + (f'<p><b>대응 방향</b> {_e(x.get("action"))}</p>' if x.get("action") else "") for x in c.get("sections") or [])
     src = "".join(f'<li><a href="{_e(s["url"])}" rel="noopener nofollow" target="_blank">{_e(s.get("title"))}</a></li>' for s in c.get("sources") or [] if str(s.get("url", "")).startswith("http"))
     canon = f'{url}posts/{d}.html' if url else ""
     return f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -445,6 +458,7 @@ def post_html(c, cfg, rx):
 <meta property="article:published_time" content="{_e(c.get('written','').replace(' ','T'))}"><style>{CSS}</style>{GC(cfg['goatcounter'])}</head><body><div class="w">
 <nav><a href="../index.html">채권 터미널</a><a href="index.html">코멘트 목록</a></nav>
 <p class="m">{_e(d)} 기준 · 작성 {_e(c.get('written'))}</p><h1>{_e(c.get('headline'))}</h1><p class="lead">{_e(c.get('summary'))}</p>
+{f'<div class="box"><b>오늘의 핵심</b><ol>{li(c.get("key"))}</ol></div>' if c.get('key') else ''}{secs}
 <h2>무슨 일이 있었나</h2><ul>{li(c.get('what'))}</ul><h2>시장이 이렇게 반응한 이유</h2><ul>{li(c.get('why'))}</ul>
 {f'<h2>과거 비슷한 사례</h2>{an}' if an else ''}{f'<h2>앞으로의 시나리오</h2>{sc}' if sc else ''}{f'<h2>이 자산을 들고 있다면</h2>{ho}' if ho else ''}
 {f'<h2>지켜볼 일정·지표</h2><ul>{li(c.get("watch"))}</ul>' if c.get('watch') else ''}{f'<h2>출처</h2><ul>{src}</ul>' if src else ''}
