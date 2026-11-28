@@ -1,9 +1,0 @@
-# 이 파일에 인증키를 한 번만 적어 두세요. = 뒤에 붙여 넣으면 됩니다. (따옴표 필요 없음)
-# get_bonds.py 를 새 버전으로 덮어써도 이 파일은 그대로 두면 됩니다.
-공공데이터포털=
-DART=
-# AI 시장 코멘트용 Claude API 키 (console.anthropic.com 에서 발급)
-ANTHROPIC=
-# ECOS / FRED 는 get_prices.py 에 있는 키를 자동으로 씁니다. 따로 쓰고 싶으면 아래에 적으세요.
-ECOS=
-FRED=
