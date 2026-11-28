@@ -5,40 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>채권 터미널 · 허홍 | 국고채·회사채 금리, 스프레드, 채권시장 코멘트</title>
 <meta name="description" content="한국은행·공공데이터포털·DART·FRED 공개 데이터로 만든 채권시장 대시보드. 국고채·미국채 수익률 곡선, 회사채 스프레드, 장내 채권 검색과 계산기, 정책·사건별 시장 반응과 데일리 마켓 코멘트를 제공합니다.">
+<meta name="naver-site-verification" content="cf5977badf25e152ab5f54e0d8053a897aa206d7">
 <meta name="keywords" content="채권, 국고채 금리, 회사채 스프레드, 기준금리, 수익률 곡선, 채권 계산기, 듀레이션, 채권시장 전망">
 <meta property="og:type" content="website"><meta property="og:title" content="채권 터미널 · 허홍">
 <meta property="og:description" content="국고채·회사채 금리와 스프레드, 정책·사건별 시장 반응을 한눈에 보는 채권시장 대시보드">
 <link rel="alternate" type="application/rss+xml" title="허홍의 채권 마켓 코멘트" href="rss.xml">
 <style>
 :root{
-  --bg:#f6f7f9; --panel:#ffffff; --fg:#1b2230; --muted:#5d6676; --line:#dfe3ea; --grid:#eceff3;
-  --accent:#1f5fbf; --up:#c2362f; --down:#1f6fd1;
+  --bg:#f5f6f7; --panel:#ffffff; --fg:#222; --muted:#767676; --line:#e3e5e8; --grid:#eef0f2;
+  --accent:#03a94f; --accent2:#03c75a; --up:#d93025; --down:#1a6fd6; --side:#ffffff; --act:#ececec;
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#6a4ce2; color-scheme:light}
-@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){
-  --bg:#12161d; --panel:#1a2029; --fg:#e6e9ef; --muted:#9aa3b2; --line:#2b3340; --grid:#232a35;
-  --accent:#6fa3ff; --up:#ff7b72; --down:#79b0ff;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#9887ef; color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.topin{max-width:1320px;margin:0 auto;padding:16px 24px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-size:1.3rem;font-weight:800;color:var(--fg);text-decoration:none;letter-spacing:-.02em}
+.brand b{color:var(--accent2);font-weight:900;margin-right:6px;font-size:1.05rem;letter-spacing:.02em}
+#hdr{color:var(--muted);font-size:.84rem;margin:0}
+.layout{max-width:1320px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.side{background:var(--side);border:1px solid var(--line);position:sticky;top:16px}
+.main{min-width:0}
+.crumb{font-size:.9rem;color:var(--muted);margin:2px 0 8px}.crumb b{color:var(--accent);font-weight:600}
+.ptitle{font-size:2.1rem;font-weight:500;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line);letter-spacing:-.03em}
+.ptitle small{font-size:.95rem;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:0}
 header h1{margin:0;font-size:1.45rem;letter-spacing:-.01em}
 header p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px}
-.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:7px 13px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
-.tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
-.tabs code{font-size:.75rem;color:var(--muted);margin-left:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 4px;font-size:1.05rem}
-.card .sub{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+.tabs{display:flex;flex-direction:column}
+.tabs button{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--grid);background:transparent;color:#333;padding:15px 20px;font:inherit;font-size:1rem;cursor:pointer;text-align:left}
+.tabs button:last-child{border-bottom:0}
+.tabs button:hover{background:#f7f8f9}
+.tabs button[aria-pressed="true"]{background:var(--act);font-weight:700;color:#111}
+.tabs svg{width:20px;height:20px;flex:none;stroke:#555;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs code{margin-left:auto;font-size:.72rem;color:#999;font-family:inherit}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px 26px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:.9rem}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 8px 8px 0}
 .seg button{border:0;background:transparent;color:var(--fg);padding:5px 11px;font:inherit;font-size:.85rem;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button[aria-pressed="true"]{background:#222;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chips label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.84rem;cursor:pointer}
 .chips input{margin:0}
 table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:.8rem}
 td.up{color:var(--up)} td.dn{color:var(--down)}
@@ -52,7 +62,10 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin:6px 0 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
-@media (max-width:600px){.form{grid-template-columns:1fr 1fr!important}.form label:first-child{grid-column:1/-1}.tabs button{padding:6px 10px}.card{padding:12px}}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:14px 12px 40px;gap:14px}.side{position:static;overflow-x:auto}
+ .tabs{flex-direction:row}.tabs button{border-bottom:0;border-right:1px solid var(--grid);white-space:nowrap;padding:11px 14px;font-size:.92rem}.tabs code{display:none}.tabs svg{width:17px;height:17px}
+ .ptitle{font-size:1.5rem;padding-bottom:12px;margin-bottom:14px}}
+@media (max-width:600px){.form{grid-template-columns:1fr 1fr!important}.form label:first-child{grid-column:1/-1}.card{padding:16px 14px}}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .form label{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 .form input,.form select{font:inherit;font-size:.95rem;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
@@ -81,15 +94,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>채권 터미널</h1>
-  <p id="hdr">무료 공개 데이터(한국은행 ECOS·공공데이터포털·DART·FRED)로 만든 채권시장 대시보드 · 데이터 불러오는 중…</p>
-</header>
-<nav class="tabs" id="tabs" aria-label="화면 선택"></nav>
+<header class="top"><div class="topin"><a class="brand" href="#mon"><b>BOND</b>채권 터미널</a><p id="hdr">데이터 불러오는 중…</p></div></header>
+<div class="layout">
+<aside class="side"><nav class="tabs" id="tabs" aria-label="화면 선택"></nav></aside>
+<div class="main">
+<div class="crumb" id="crumb"></div><h1 class="ptitle" id="ptitle"></h1>
 <main id="view"></main>
 <section class="card" id="seo"><h2>최근 마켓 코멘트</h2><ul style="margin:0;padding-left:18px;line-height:1.8"><!--POSTS--><!--/POSTS--></ul><p class="note"><a href="posts/index.html" style="color:var(--accent)">코멘트 전체 보기</a></p></section>
 <p class="note">기준: 일별 종가 데이터(실시간 아님). 금리 단위 %, 변화 단위 bp(0.01%p). 블룸버그 기능명은 비슷한 기능을 표시한 것입니다.</p>
+</div>
 </div>
 <script>
 const TABS=[
@@ -502,16 +515,24 @@ function vCmt(){
 }
 
 const VIEWS={mon:vMon,cmt:vCmt,crv:vCrv,gp:vGp,spr:vSpr,srch:vSrch,yas:vYas,fa:vFa,wei:vWei,eco:vEco,news:vNews};
+const ICO={mon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/>',
+cmt:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+crv:'<path d="M3 19c4-1 6-6 9-9s5-4 9-5"/><path d="M3 21h18"/>',gp:'<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
+spr:'<path d="M4 8h16M4 16h16"/><path d="M12 5v14"/><path d="M9 8l3-3 3 3M9 16l3 3 3-3"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+yas:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v6"/>',fa:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>',
+wei:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',eco:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+news:'<path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M7 9h7M7 13h7"/>'};
 function render(){
   if(location.hash.slice(1)!==cur)history.replaceState(null,'','#'+cur);
-  $("#tabs").innerHTML=TABS.map(t=>`<button data-id="${t.id}" aria-pressed="${cur===t.id}">${t.name}<code>${t.code}</code></button>`).join("");
-  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;render()});
+  $("#tabs").innerHTML=TABS.map(t=>`<button data-id="${t.id}" aria-pressed="${cur===t.id}"><svg viewBox="0 0 24 24">${ICO[t.id]||""}</svg>${t.name}<code>${t.code}</code></button>`).join("");
+  const T=TABS.find(t=>t.id===cur);$("#crumb").innerHTML=`채권 터미널 &nbsp;/&nbsp; <b>${T.name}</b>`;$("#ptitle").innerHTML=`${T.name}<small>${T.code}</small>`;
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.id;render();scrollTo(0,0)});
   VIEWS[cur]();
 }
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&VIEWS[h]&&h!==cur){cur=h;render()}});
 fetch("bond_data.json").then(r=>r.json()).then(j=>{D=j;
   if(!document.querySelector("#seo li"))$("#seo").style.display="none";
-  const gc=(j.site||{}).goatcounter;if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!location.hostname.endsWith("claude.ai")){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${gc}.goatcounter.com/count`;document.head.appendChild(sc)}const h=location.hash.slice(1);if(VIEWS[h])cur=h;$("#hdr").textContent=`무료 공개 데이터(한국은행 ECOS·공공데이터포털·DART·FRED)로 만든 채권시장 대시보드 · 데이터 기준일 ${lastDate()} · 업데이트 ${j.updated}`;render()})
+  const gc=(j.site||{}).goatcounter;if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!location.hostname.endsWith("claude.ai")){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${gc}.goatcounter.com/count`;document.head.appendChild(sc)}const h=location.hash.slice(1);if(VIEWS[h])cur=h;$("#hdr").textContent=`한국은행·공공데이터포털·DART·FRED 공개 데이터 · 기준일 ${lastDate()} · 업데이트 ${j.updated}`;render()})
  .catch(()=>{$("#hdr").textContent="bond_data.json 파일을 불러오지 못했습니다.";$("#view").innerHTML='<div class="card empty">같은 폴더에 bond_data.json이 있어야 합니다.</div>'});
 </script>
 </body>
