@@ -225,6 +225,8 @@ EVENTS = [
   "desc": "한국은행이 기준금리를 3.00%에서 3.25%로 올렸습니다. 올해 세 번째 인상이며, 6개월 뒤 금리 전망 점이 3.25~3.75%에 분포했습니다."
  }
 ]
+POLICY_CAL = [{"date": "2026-08-27", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-09-16", "name": "FOMC 금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-10-22", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-10-28", "name": "FOMC 금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-11-26", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-12-09", "name": "FOMC 금리 결정 (한국시간 12/10 새벽)", "imp": 3, "kind": "policy"}, {"date": "2027-01-14", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2027-01-27", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}, {"date": "2027-03-17", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}, {"date": "2027-04-28", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}]
+AUTO = HERE / "events_auto.json"
 
 # ---------------- 키 ----------------
 def api_key():
@@ -364,11 +366,13 @@ SYSTEM = """당신은 한국 채권시장 데일리 코멘트를 쓰는 애널�
  "analogs": [{"id": "사례 id", "similar": "비슷한 점", "different": "다른 점", "lesson": "그때 흐름과 시사점"}],
  "scenarios": [{"name": "시나리오 이름", "likelihood": "높음|중간|낮음", "path": "이렇게 되면 금리·스프레드·원화는 어떻게 움직일 수 있는지", "signal": "이 시나리오로 가는지 확인할 신호"}],
  "holders": [{"asset": "자산 (예: 국고채 장기물·장기채 ETF)", "view": "지금 상황이 이 자산에 주는 의미", "action": "과거 비슷한 국면을 근거로 한 대응 방향 1~2문장", "check": ["점검할 점 2~3개"]}],
+ "releases": [{"date": "발표일", "name": "지표 이름", "result": "실제치와 시장 예상치 (검색으로 확인한 숫자)", "reaction": "발표 뒤 금리·주가·환율 반응 (데이터 표 기준)", "implication": "채권시장과 통화정책에 주는 의미 1~2문장"}],
+ "new_events": [{"id": "영문소문자와 숫자로 된 짧은 id", "date": "YYYY-MM-DD (시장이 반응한 날)", "name": "사건 이름 (20자 이내)", "cat": "KR정책|US정책|정부 정책|주식 급락|지정학|신용|지표|정치 중 하나", "desc": "무슨 일이 있었고 시장이 어떻게 반응했는지 2문장"}],
  "watch": ["앞으로 지켜볼 일정·지표 (날짜 포함)"],
  "sources": [{"title": "출처 제목", "url": "https://..."}]
 }
 </json>
-sections 는 채권·금리, 크레딧, 주식, 외환, 원자재, 해외·미국 6개를 이 순서대로 모두 씁니다. 각 분야의 숫자는 데이터 표나 검색으로 확인한 것만 씁니다.\nholders 는 국고채 장기물, 국고채 단기물·MMF, 회사채(우량/비우량), 미국채·달러자산, 주식 중 오늘 상황과 관련 큰 3~5개를 고릅니다."""
+sections 는 채권·금리, 크레딧, 주식, 외환, 원자재, 해외·미국 6개를 이 순서대로 모두 씁니다.\nreleases 는 사용자가 준 [최근 발표된 지표·정책 일정] 각각에 대해 씁니다. 실제치·예상치는 검색으로 확인한 경우에만 숫자를 쓰고, 확인하지 못하면 "확인 필요"라고 씁니다. 목록이 비어 있으면 빈 배열로 둡니다.\nnew_events 는 정말 큰 사건(기준금리 결정, 지표 발표 뒤 금리 10bp 이상 급변, 주가 3% 이상 급락·급등, 정부의 큰 시장 대책, 지정학 충격 등)이 최근 1주일 안에 있었을 때만 0~2개 씁니다. 이미 과거 사례 목록에 있는 사건은 다시 쓰지 않습니다. 각 분야의 숫자는 데이터 표나 검색으로 확인한 것만 씁니다.\nholders 는 국고채 장기물, 국고채 단기물·MMF, 회사채(우량/비우량), 미국채·달러자산, 주식 중 오늘 상황과 관련 큰 3~5개를 고릅니다."""
 
 def call_claude(key, user):
     msgs = [{"role": "user", "content": user}]
@@ -405,7 +409,7 @@ def parse(content):
     j["sources"] = src[:10]
     ids = {e["id"] for e in EVENTS}
     j["analogs"] = [a for a in (j.get("analogs") or []) if a.get("id") in ids][:3]
-    for k in ("what", "why", "scenarios", "holders", "watch", "key", "sections"): j[k] = j.get(k) or []
+    for k in ("what", "why", "scenarios", "holders", "watch", "key", "sections", "releases", "new_events"): j[k] = j.get(k) or []
     j["sections"] = [x for x in j["sections"] if isinstance(x, dict) and x.get("sector") and x.get("headline")]
     if not j.get("headline") or not j.get("summary"): raise RuntimeError("제목/요약이 비어 있습니다.")
     return j
@@ -496,6 +500,149 @@ def build_site(hist, S, rx):
         "".join(f'<item><title>{_e(c.get("headline"))}</title><link>{_e(url)}posts/{_e(c["data_date"])}.html</link><guid>{_e(url)}posts/{_e(c["data_date"])}.html</guid><pubDate>{rfc(c)}</pubDate><description>{_e(c.get("summary"))}</description></item>' for c in hist[:30] if c.get("data_date")) +
         "</channel></rss>\n", encoding="utf-8")
 
+
+# ---------------- 무료 모드: AI 없이 데이터만으로 쓰는 데일리 브리핑 ----------------
+def _last2(arr):
+    return (arr[-1], arr[-2]) if arr and len(arr) > 1 else (None, None)
+
+def _chg(S, name, kind="bp", days=None):
+    arr = spread_series(S) if name == "AA" else (_bbb(S) if name == "BBB" else S.get(name))
+    if not arr or len(arr) < 2: return None, None, None
+    L = arr[-1]
+    P = arr[-2] if days is None else val_on(arr, add_days(L[0], -days))
+    if not P: return L, None, None
+    v = (L[1] / P[1] - 1) * 100 if kind == "pct" else (L[1] - P[1]) * (1 if name in ("AA", "BBB") else 100)
+    return L, P, v
+
+def _bbb(S):
+    a, b = S.get("회사채 3년 BBB-"), S.get("국고채 3년")
+    if not a or not b: return []
+    bd = dict(b); return [[d, round((v - bd[d]) * 100, 1)] for d, v in a if d in bd]
+
+def _f(v, unit="bp", d=1):
+    return "–" if v is None else f"{'+' if v > 0 else ''}{v:.{d}f}{unit}"
+
+def _md(d): return f"{int(d[5:7])}/{int(d[8:10])}"
+
+def auto_comment(D, S, today, recent, cal):
+    g = lambda n, k="bp", days=None: _chg(S, n, k, days)
+    k3L, _, k3 = g("국고채 3년"); k10L, _, k10 = g("국고채 10년"); k30L, _, k30 = g("국고채 30년")
+    aaL, _, aa = g("AA"); bbL, _, bb = g("BBB"); cdL, _, cd = g("CD(91일)")
+    ksL, _, ks = g("코스피", "pct"); spL, _, sp = g("S&P500", "pct")
+    fxL, _, fx = g("원/달러 환율", "pct"); dxL, _, dx = g("달러인덱스", "pct")
+    oilL, _, oil = g("WTI 유가", "pct"); auL, _, au = g("금", "pct")
+    u2L, _, u2 = g("미국채 2년"); u10L, _, u10 = g("미국채 10년"); ffL, _, ff = g("미국 정책금리 상단")
+    _, _, k3w = g("국고채 3년", days=7); _, _, ksw = g("코스피", "pct", 7); _, _, u10w = g("미국채 10년", days=7)
+    slope = round((k10L[1] - k3L[1]) * 100) if k10L and k3L else None
+    slope_ch = (k10 - k3) if k10 is not None and k3 is not None else None
+    curve = None if slope_ch is None else ("평탄화" if slope_ch < -0.5 else "스티프닝" if slope_ch > 0.5 else "변화 없음")
+    dirw = lambda v, up="상승", dn="하락", th=0.05: "보합" if v is None or abs(v) < th else (up if v > 0 else dn)
+    br = S.get("한국 기준금리"); br_change = None
+    if br:
+        for i in range(len(br) - 1, 0, -1):
+            if br[i][1] != br[i-1][1]:
+                if br[i][0] >= add_days(br[-1][0], -3): br_change = (br[i][0], br[i-1][1], br[i][1])
+                break
+    # 헤드라인: 가장 크게 움직인 것 두 개
+    movers = [(abs(k3 or 0) / 5, f"국고 3년 {_f(k3)}"), (abs(ks or 0) / 1.2, f"코스피 {_f(ks, '%', 2)}"),
+              (abs(fx or 0) / 0.5, f"원/달러 {_f(fx, '%', 2)}"), (abs(u10 or 0) / 6, f"미국 10년 {_f(u10)}"),
+              (abs(aa or 0) / 2, f"AA- 스프레드 {_f(aa)}"), (abs(oil or 0) / 2, f"유가 {_f(oil, '%', 2)}")]
+    movers.sort(reverse=True)
+    head = ("한은 기준금리 %.2f%%→%.2f%%, " % (br_change[1], br_change[2]) if br_change else "") + ", ".join(m[1] for m in movers[:2])
+    if curve and curve != "변화 없음": head += f"… 커브 {curve}"
+    summ = (f"국고 3년은 {k3L[1]:.3f}%로 하루 {_f(k3)}, 10년은 {k10L[1]:.3f}%로 {_f(k10)} 움직였고 10년-3년 금리차는 {slope}bp입니다. " if k3L and k10L else "") + \
+           (f"코스피는 {ksL[1]:,.2f}({_f(ks, '%', 2)}), 원/달러는 {fxL[1]:,.1f}원({_f(fx, '%', 2)})입니다." if ksL and fxL else "")
+    nxt = [c for c in cal if (c.get("imp") or 0) >= 3][:2]
+    key = []
+    if k3L: key.append(f"국고 3년 {k3L[1]:.3f}%({_f(k3)}), 1주 {_f(k3w)} · 10년-3년 금리차 {slope}bp" + (f"({curve})" if curve and curve != '변화 없음' else ""))
+    if ksL: key.append(f"코스피 {ksL[1]:,.2f}({_f(ks, '%', 2)}), 1주 {_f(ksw, '%', 2)} · S&P500 {_f(sp, '%', 2)}({_md(spL[0]) if spL else ''})")
+    if nxt: key.append("다가오는 주요 일정: " + ", ".join(f"{_md(c['date'])} {c['name']}" for c in nxt))
+    def sec(sector, view, headline, summary, points, bond=None, watch=None):
+        return {"sector": sector, "view": view, "headline": headline, "summary": summary, "points": [p for p in points if p], "bond": bond, "watch": watch or []}
+    secs = []
+    if k3L:
+        v = "약세" if (k3 or 0) > 1 else "강세" if (k3 or 0) < -1 else "보합"
+        secs.append(sec("채권·금리", v, f"국고 3년 {_f(k3)}, 10년 {_f(k10)}" + (f"… 커브 {curve}" if curve and curve != '변화 없음' else ""),
+            f"국고채 금리가 단기물 기준 하루 {_f(k3)} 움직였습니다. 1주 기준으로는 3년물 {_f(k3w)}입니다." + (f" 한은은 {_md(br_change[0])} 기준금리를 {br_change[2]:.2f}%로 조정했습니다." if br_change else ""),
+            [f"국고 3년 {k3L[1]:.3f}%({_f(k3)}), 10년 {k10L[1]:.3f}%({_f(k10)})" if k10L else None,
+             f"국고 30년 {k30L[1]:.3f}%({_f(k30)})" if k30L else None,
+             f"10년-3년 금리차 {slope}bp({_f(slope_ch)})" if slope is not None else None,
+             f"CD 91일 {cdL[1]:.2f}%({_f(cd)})" if cdL else None],
+            watch=[f"{_md(c['date'])} {c['name']}" for c in nxt]))
+    if aaL:
+        v = "악화" if (aa or 0) > 1 else "개선" if (aa or 0) < -1 else "보합"
+        secs.append(sec("크레딧", v, f"AA- 스프레드 {aaL[1]:.0f}bp({_f(aa)})",
+            f"회사채 AA- 스프레드는 {aaL[1]:.0f}bp, BBB- 스프레드는 {bbL[1]:.0f}bp입니다. 스프레드가 넓어지면 회사채가 국고채보다 약하다는 뜻입니다." if bbL else f"회사채 AA- 스프레드는 {aaL[1]:.0f}bp입니다.",
+            [f"AA- 스프레드 {aaL[1]:.0f}bp({_f(aa)})", f"BBB- 스프레드 {bbL[1]:.0f}bp({_f(bb)})" if bbL else None],
+            bond="비우량 스프레드가 먼저 벌어지는지가 신용 위험을 가늠하는 신호입니다."))
+    if ksL:
+        v = "강세" if (ks or 0) > 0.5 else "약세" if (ks or 0) < -0.5 else "보합"
+        secs.append(sec("주식", v, f"코스피 {_f(ks, '%', 2)}, {ksL[1]:,.0f}선",
+            f"코스피는 {ksL[1]:,.2f}로 하루 {_f(ks, '%', 2)}, 1주 {_f(ksw, '%', 2)} 움직였습니다." + (f" S&P500은 {_md(spL[0])} 기준 {_f(sp, '%', 2)}입니다." if spL else ""),
+            [f"코스피 {ksL[1]:,.2f}({_f(ks, '%', 2)}, {_md(ksL[0])})", f"S&P500 {spL[1]:,.2f}({_f(sp, '%', 2)}, {_md(spL[0])})" if spL else None],
+            bond=("주가 급락기에는 안전자산인 국채로 수요가 몰려 금리가 내리는 경우가 많았습니다." if (ks or 0) < -2 else
+                  "주가가 크게 오르면 안전자산 수요가 줄어 장기 금리 하락세가 멈추는 경우가 있습니다." if (ks or 0) > 2 else None)))
+    if fxL:
+        v = "원화 약세" if (fx or 0) > 0.2 else "원화 강세" if (fx or 0) < -0.2 else "보합"
+        secs.append(sec("외환", v, f"원/달러 {fxL[1]:,.1f}원({_f(fx, '%', 2)})",
+            f"원/달러 환율은 {_md(fxL[0])} 기준 {fxL[1]:,.1f}원입니다." + (f" 달러인덱스는 {_f(dx, '%', 2)} 움직였습니다." if dxL else ""),
+            [f"원/달러 {fxL[1]:,.1f}원({_f(fx, '%', 2)})", f"달러인덱스 {dxL[1]:.2f}({_f(dx, '%', 2)})" if dxL else None],
+            bond="원화 약세가 이어지면 외국인 채권 자금이 빠지며 국고채 금리 상승 압력이 될 수 있습니다." if (fx or 0) > 0.5 else None))
+    if oilL:
+        v = "상승" if (oil or 0) > 1 else "하락" if (oil or 0) < -1 else "보합"
+        secs.append(sec("원자재", v, f"WTI {oilL[1]:.2f}달러({_f(oil, '%', 2)})",
+            f"WTI 유가는 {_md(oilL[0])} 기준 배럴당 {oilL[1]:.2f}달러, 금은 {auL[1]:,.1f}달러입니다." if auL else f"WTI 유가는 배럴당 {oilL[1]:.2f}달러입니다.",
+            [f"WTI {oilL[1]:.2f}달러({_f(oil, '%', 2)})", f"금 {auL[1]:,.1f}달러({_f(au, '%', 2)})" if auL else None],
+            bond="유가가 크게 오르면 물가 우려로 단기 금리가 오르는 경우가 많았습니다." if (oil or 0) > 3 else None))
+    if u10L:
+        v = "금리 상승" if (u10 or 0) > 1 else "금리 하락" if (u10 or 0) < -1 else "보합"
+        secs.append(sec("해외·미국", v, f"미국 10년 {u10L[1]:.2f}%({_f(u10)})",
+            f"미국채 10년은 {_md(u10L[0])} 기준 {u10L[1]:.2f}%, 1주 {_f(u10w)}입니다. 미국 정책금리 상단은 {ffL[1]:.2f}%입니다." if ffL else f"미국채 10년은 {u10L[1]:.2f}%입니다.",
+            [f"미국채 2년 {u2L[1]:.2f}%({_f(u2)})" if u2L else None, f"미국채 10년 {u10L[1]:.2f}%({_f(u10)})"],
+            bond="미국 금리는 국고채 방향을 크게 좌우해 왔습니다."))
+    # 발표 리뷰: 데이터로 계산한 반응
+    rel = []
+    for c in recent:
+        def usd(n):
+            a = S.get(n)
+            if not a: return None
+            p0, p1 = val_on(a, add_days(c["date"], -1)), val_on(a, c["date"])
+            return (p1[1] - p0[1]) * 100 if p0 and p1 and p1[0] == c["date"] else None
+        a3 = S.get("국고채 3년"); kr = None
+        if a3:
+            b = val_on(a3, c["date"]); n = next((p for p in a3 if p[0] > c["date"]), None)
+            if b and n: kr = (n[1] - b[1]) * 100
+        r2, r10 = usd("미국채 2년"), usd("미국채 10년")
+        react = ", ".join(x for x in [f"미국 2년 {_f(r2)}" if r2 is not None else "", f"미국 10년 {_f(r10)}" if r10 is not None else "",
+                                       f"다음 날 국고 3년 {_f(kr)}" if kr is not None else ""] if x) or "반응 데이터 대기 중"
+        imp = ("금리가 크게 올라 시장이 매파적(긴축 쪽)으로 받아들인 것으로 보입니다." if (r2 or kr or 0) >= 5 else
+               "금리가 크게 내려 시장이 완화 쪽으로 받아들인 것으로 보입니다." if (r2 or kr or 0) <= -5 else
+               "금리 반응이 크지 않아 시장 예상과 비슷한 결과로 보입니다.")
+        res = ""
+        if "금통위" in c["name"] and br:
+            b0, b1 = val_on(br, add_days(c["date"], -1)), val_on(br, c["date"])
+            if b0 and b1: res = (f"기준금리 {b0[1]:.2f}%→{b1[1]:.2f}% {'인상' if b1[1] > b0[1] else '인하'}" if b1[1] != b0[1] else f"기준금리 {b1[1]:.2f}% 동결")
+        if "FOMC" in c["name"] and S.get("미국 정책금리 상단"):
+            fa = S["미국 정책금리 상단"]; f0, f1 = val_on(fa, c["date"]), val_on(fa, add_days(c["date"], 1))
+            if f0 and f1: res = (f"정책금리 상단 {f0[1]:.2f}%→{f1[1]:.2f}%" if f1[1] != f0[1] else f"정책금리 상단 {f1[1]:.2f}% 동결")
+        rel.append({"date": c["date"], "name": c["name"], "result": res, "reaction": react, "implication": imp})
+    # 자동 사건 감지
+    newev = []
+    if br_change: newev.append({"id": "auto_kr_br_" + br_change[0].replace("-", ""), "date": br_change[0], "name": "한은 기준금리 %.2f%%→%.2f%%" % (br_change[1], br_change[2]), "cat": "KR정책",
+                                "desc": "한국은행이 기준금리를 %.2f%%에서 %.2f%%로 조정했습니다." % (br_change[1], br_change[2])})
+    if ff is not None and abs(ff) >= 10: newev.append({"id": "auto_us_ff_" + ffL[0].replace("-", ""), "date": ffL[0], "name": f"연준 정책금리 상단 {ffL[1]:.2f}%", "cat": "US정책", "desc": f"미국 정책금리 상단이 {_f(ff)} 바뀌어 {ffL[1]:.2f}%가 됐습니다."})
+    if k3 is not None and abs(k3) >= 10: newev.append({"id": "auto_ktb_" + k3L[0].replace("-", ""), "date": k3L[0], "name": f"국고 3년 하루 {_f(k3)} 급변", "cat": "지표", "desc": f"국고 3년 금리가 하루 {_f(k3)} 움직여 {k3L[1]:.3f}%가 됐습니다."})
+    if ks is not None and abs(ks) >= 3: newev.append({"id": "auto_kospi_" + ksL[0].replace("-", ""), "date": ksL[0], "name": f"코스피 {_f(ks, '%', 2)} {'급등' if ks > 0 else '급락'}", "cat": "주식 급락" if ks < 0 else "지표", "desc": f"코스피가 하루 {_f(ks, '%', 2)} 움직여 {ksL[1]:,.2f}가 됐습니다."})
+    if sp is not None and abs(sp) >= 3: newev.append({"id": "auto_spx_" + spL[0].replace("-", ""), "date": spL[0], "name": f"S&P500 {_f(sp, '%', 2)} {'급등' if sp > 0 else '급락'}", "cat": "주식 급락" if sp < 0 else "지표", "desc": f"S&P500이 하루 {_f(sp, '%', 2)} 움직였습니다."})
+    if fx is not None and abs(fx) >= 1.5: newev.append({"id": "auto_fx_" + fxL[0].replace("-", ""), "date": fxL[0], "name": f"원/달러 하루 {_f(fx, '%', 2)}", "cat": "지표", "desc": f"원/달러 환율이 하루 {_f(fx, '%', 2)} 움직여 {fxL[1]:,.1f}원이 됐습니다."})
+    news = [n["title"] for n in D.get("news", [])[:3] if n.get("title")]
+    return {"headline": head, "summary": summ, "key": key, "sections": secs, "releases": rel, "new_events": newev,
+            "what": [p for s in secs[:1] for p in s["points"]] + ([f"연준 보도자료: {t}" for t in news[:2]]),
+            "why": [], "analogs": [], "scenarios": [], "holders": [],
+            "watch": [f"{_md(c['date'])} {c['name']}" for c in cal[:5]],
+            "sources": [{"title": "한국은행 경제통계시스템(ECOS)", "url": "https://ecos.bok.or.kr"}, {"title": "FRED(세인트루이스 연준)", "url": "https://fred.stlouisfed.org"}],
+            "mode": "data"}
+
 # ---------------- 실행 ----------------
 def main(force=False):
     global S_last
@@ -504,39 +651,58 @@ def main(force=False):
     D = json.loads(DATA.read_text(encoding="utf-8")); S = D["series"]
     S_last = max(v[-1][0] for v in S.values() if v)
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else []
-    if not key:
-        print("   (코멘트) 내키.txt 에 ANTHROPIC 키가 없어 새 코멘트는 건너뜁니다. (지난 코멘트는 그대로 표시)")
-    elif hist and hist[0].get("data_date") == S_last and not force:
+    auto = json.loads(AUTO.read_text(encoding="utf-8")) if AUTO.exists() else []
+    base_ids = {e["id"] for e in EVENTS}
+    for e in auto:
+        if e.get("id") not in base_ids: EVENTS.append(e); base_ids.add(e["id"])
+    if hist and hist[0].get("data_date") == S_last and not force:
         print(f"   (코멘트) {S_last} 기준 코멘트가 이미 있어 다시 쓰지 않습니다. (다시 쓰려면 python comment.py --force)")
     else:
         rows, trig = snapshot(S)
         rx = reactions(S)
         today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
-        cal = [c for c in D.get("calendar", []) if today <= c["date"] <= add_days(today, 21)]
+        allcal = D.get("calendar", []) + POLICY_CAL
+        cal = sorted([c for c in allcal if today <= c["date"] <= add_days(today, 21)], key=lambda c: c["date"])
+        recent = sorted([c for c in allcal if add_days(today, -4) <= c["date"] < today], key=lambda c: c["date"])
         lib = [{**e, "reaction": rx.get(e["id"], {})} for e in EVENTS]
         user = (f"오늘 날짜: {today} (한국시간). 데이터 마지막 날짜: {S_last}.\n\n"
                 f"[주요 지표: 최근값과 변화. 금리 변화는 bp, 환율·지수는 %]\n{json.dumps(rows, ensure_ascii=False)}\n\n"
                 f"[자동으로 잡힌 큰 움직임]\n" + ("\n".join(trig) or "특이한 큰 움직임 없음") + "\n\n"
-                f"[다가오는 미국 지표 발표]\n{json.dumps(cal, ensure_ascii=False)}\n\n"
+                f"[최근 발표된 지표·정책 일정 (미국 지표는 한국시간 발표일 밤에 나옴)]\n{json.dumps(recent, ensure_ascii=False)}\n\n"
+                f"[다가오는 지표·정책 일정]\n{json.dumps(cal, ensure_ascii=False)}\n\n"
                 f"[최근 연준 보도자료 제목]\n" + "\n".join(f"- {n['date'][:16]} {n['title']}" for n in D.get('news', [])[:8]) + "\n\n"
                 f"[과거 사례 목록과 당시 시장 반응(사이트가 계산한 값, 기준: 사건 전날 대비. 이틀=사건 다음 날까지)]\n{json.dumps(lib, ensure_ascii=False)}\n\n"
                 "위 자료와 웹 검색을 바탕으로 오늘의 채권시장 코멘트를 JSON으로 작성하세요.")
-        print("   (코멘트) Claude가 코멘트를 쓰는 중… (1~2분)")
-        try:
-            content, usage = call_claude(key, user)
-            c = parse(content)
-        except Exception as e:
-            print("   (코멘트) 실패, 이전 코멘트를 유지합니다:", e)
-            c = None
+        c, usage = None, {}
+        if key:
+            print("   (코멘트) Claude가 코멘트를 쓰는 중… (1~2분)")
+            try:
+                content, usage = call_claude(key, user)
+                c = parse(content)
+            except Exception as e:
+                print("   (코멘트) AI 작성 실패, 데이터 브리핑으로 대신합니다:", e)
+        if c is None:
+            c = auto_comment(D, S, today, recent, cal)
+            print("   (코멘트) 데이터 브리핑 작성 (무료 모드)")
         if c:
             c.update({"data_date": S_last, "written": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"), "model": MODEL,
                       "triggers": trig})
+            ids = {e["id"] for e in EVENTS}
+            for ne in c.get("new_events") or []:
+                nid = re.sub(r"[^a-z0-9_]", "", str(ne.get("id", "")).lower())[:30]
+                if any(abs((dt.date.fromisoformat(e["date"]) - dt.date.fromisoformat(str(ne.get("date", "1900-01-01"))[:10])).days) <= 1 for e in EVENTS if re.match(r"^\d{4}-\d{2}-\d{2}$", str(ne.get("date", "")))): continue
+                if not nid or nid in ids or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(ne.get("date", ""))) or not ne.get("name"): continue
+                ev = {"id": nid, "date": ne["date"], "name": str(ne["name"])[:40], "cat": str(ne.get("cat") or "지표")[:10],
+                      "desc": str(ne.get("desc") or "")[:300], "auto": True}
+                auto.append(ev); EVENTS.append(ev); ids.add(nid)
+            AUTO.write_text(json.dumps(auto, ensure_ascii=False, indent=1), encoding="utf-8")
             hist = [h for h in hist if h.get("data_date") != S_last]
             hist.insert(0, c); hist = hist[:60]
             HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
             u = usage or {}
             print(f"   (코멘트) 완료: {c['headline']}  [입력 {u.get('input_tokens','?')} / 출력 {u.get('output_tokens','?')} 토큰]")
     D["comments"] = hist[:30]
+    D["events_extra"] = auto
     D["site"] = {"goatcounter": site_cfg()["goatcounter"]}
     try:
         build_site(hist, S, reactions(S))

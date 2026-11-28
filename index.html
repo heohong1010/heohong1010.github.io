@@ -102,6 +102,7 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight
 .sec-top{display:flex;align-items:center;gap:8px} .sec-name{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
 .more{margin-top:auto;font-size:.84rem;color:var(--accent);padding-top:6px} .h3{font-size:1rem;margin:18px 0 6px} .pts{margin:0;padding-left:20px;line-height:1.8}
 .arch tr[data-i]{cursor:pointer} .arch tr[data-i]:hover td{background:#f7f8f9} .arch tr.on td{font-weight:700} .arch td{white-space:normal} .arch td:nth-child(2){text-align:left}
+.imp{color:#e0a800;letter-spacing:1px;font-size:.8rem}.imp i{color:#ddd;font-style:normal}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .dday{display:inline-block;min-width:52px;text-align:center;border-radius:6px;padding:1px 6px;font-size:.78rem;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -114,7 +115,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="main">
 <div class="crumb" id="crumb"></div><h1 class="ptitle" id="ptitle"></h1>
 <main id="view"></main>
-<section class="card" id="seo"><h2>최근 마켓 코멘트</h2><ul style="margin:0;padding-left:18px;line-height:1.8"><!--POSTS--><li><a href="posts/2026-11-27.html">한은 3.25% 인상에 단기금리 상승, 증안펀드 기대에 코스피 4% 반등</a> (2026-11-27)</li><!--/POSTS--></ul><p class="note"><a href="posts/index.html" style="color:var(--accent)">코멘트 전체 보기</a></p></section>
+<section class="card" id="seo"><h2>최근 마켓 코멘트</h2><ul style="margin:0;padding-left:18px;line-height:1.8"><!--POSTS--><!--/POSTS--></ul><p class="note"><a href="posts/index.html" style="color:var(--accent)">코멘트 전체 보기</a></p></section>
 <p class="note">기준: 일별 종가 데이터(실시간 아님). 금리 단위 %, 변화 단위 bp(0.01%p). 블룸버그 기능명은 비슷한 기능을 표시한 것입니다.</p>
 </div>
 </div>
@@ -306,14 +307,33 @@ function vYas(){
   ["#f_face","#f_cpn","#f_yrs","#f_freq","#f_ytm"].forEach(s=>$(s).onchange=upd);
   document.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{Y.ytm=+(+b.dataset.y).toFixed(3);Y.yrs=+b.dataset.m;vYas()});
 }
+const POLICY_CAL=[{"date": "2026-08-27", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-09-16", "name": "FOMC 금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-10-22", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-10-28", "name": "FOMC 금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-11-26", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2026-12-09", "name": "FOMC 금리 결정 (한국시간 12/10 새벽)", "imp": 3, "kind": "policy"}, {"date": "2027-01-14", "name": "한은 금통위 기준금리 결정", "imp": 3, "kind": "policy"}, {"date": "2027-01-27", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}, {"date": "2027-03-17", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}, {"date": "2027-04-28", "name": "FOMC 금리 결정 (잠정)", "imp": 3, "kind": "policy"}];/*PC*/
+let ecoF="all";
+function nextKR(arr,date){if(!arr)return null;const i=arr.findIndex(p=>p[0]>date);return i<0?null:arr[i]}
+function relReact(c){
+  const out={};const us=(k,m=100)=>{const a=S(k);if(!a)return null;const p0=valOn(a,shift(c.date,1)),p1=valOn(a,c.date);return p0&&p1&&p1[0]===c.date?(p1[1]-p0[1])*m:null};
+  out.u2=us("미국채 2년");out.u10=us("미국채 10년");
+  const sp=S("S&P500");if(sp){const p0=valOn(sp,shift(c.date,1)),p1=valOn(sp,c.date);out.spx=p0&&p1&&p1[0]===c.date?(p1[1]/p0[1]-1)*100:null}
+  const kr=(k,pct)=>{const a=S(k);if(!a)return null;const b=valOn(a,c.date),n=nextKR(a,c.date);if(!b||!n||n[0]>shift(c.date,-4))return null;return pct?(n[1]/b[1]-1)*100:(n[1]-b[1])*100};
+  out.k3=kr("국고채 3년");out.ks=kr("코스피",true);
+  return out}
 function vEco(){
-  const today=new Date().toISOString().slice(0,10),cal=D.calendar||[];
-  const up=cal.filter(c=>c.date>=today).slice(0,12),past=cal.filter(c=>c.date<today).slice(-8).reverse();
-  const dd=d=>Math.round((new Date(d)-new Date(today))/864e5);
-  $("#view").innerHTML=`<section class="card"><h2>미국 경제지표 발표 일정</h2><p class="sub">FRED의 발표 일정 기준입니다. 한국 시간으로는 대부분 발표일 밤(22:30 전후)에 나옵니다.</p>
-  ${up.length?`<table><thead><tr><th>발표일</th><th>지표</th><th>남은 날</th></tr></thead><tbody>${up.map(c=>`<tr><td>${c.date}</td><td style="text-align:left">${c.name}</td><td><span class="dday">${dd(c.date)===0?"오늘":"D-"+dd(c.date)}</span></td></tr>`).join("")}</tbody></table>`:'<div class="empty">예정된 일정이 없습니다.</div>'}
-  </section><section class="card"><h2>최근 발표</h2><table><thead><tr><th>발표일</th><th>지표</th><th>다음 날 미국채 2년 변화</th></tr></thead><tbody>${past.map(c=>{const a=S("미국채 2년");let v=null;if(a){const p0=valOn(a,shift(c.date,1)),p1=valOn(a,c.date);if(p0&&p1&&p1[0]===c.date)v=(p1[1]-p0[1])*100}return`<tr><td>${c.date}</td><td style="text-align:left">${c.name}</td><td class="${cls(v)}">${v==null?"–":bp(v)+"bp"}</td></tr>`}).join("")}</tbody></table>
-  <p class="note">미국채 2년 변화는 발표일 종가와 직전 거래일 종가의 차이입니다.</p></section>`;
+  const today=shift(new Date(Date.now()+9*3600e3).toISOString().slice(0,10),0);
+  const cal=[...(D.calendar||[]).map(c=>({...c,kind:"us"})),...POLICY_CAL].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(b.imp||0)-(a.imp||0));
+  const f=c=>ecoF==="all"||(ecoF==="policy"?c.kind==="policy":ecoF==="key"?(c.imp||0)>=3:c.kind==="us");
+  const up=cal.filter(c=>c.date>=today&&f(c)).slice(0,16),past=cal.filter(c=>c.date<today&&f(c)).slice(-12).reverse();
+  const dd=d=>Math.round((new Date(d+"T00:00:00Z")-new Date(today+"T00:00:00Z"))/864e5);
+  const star=n=>`<span class="imp">${"★".repeat(n||1)}<i>${"★".repeat(3-(n||1))}</i></span>`;
+  const f1=(v,u,d=1)=>v==null?"–":(v>0?"+":"")+v.toFixed(d)+u;
+  const C=(D.comments||[])[0]||{},rev=C.releases||[];
+  $("#view").innerHTML=`<nav class="sectabs">${[["all","전체"],["key","중요 일정"],["policy","통화정책(FOMC·금통위)"],["us","미국 지표"]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${ecoF===k}">${n}</button>`).join("")}</nav>
+  ${rev.length?`<section class="card"><h2>최근 발표 리뷰</h2><p class="sub">${esc(C.data_date||"")} 기준 데일리 코멘트에서 정리한 내용입니다.</p><div class="cards">${rev.map(r=>`<div class="mini"><div class="mini-h">${esc(r.name)} <span class="note" style="margin:0">${esc(r.date)}</span></div>${r.result?`<p><b>결과</b> ${esc(r.result)}</p>`:""}<p><b>시장 반응</b> ${esc(r.reaction||"")}</p><p class="act"><b>의미</b> ${esc(r.implication||"")}</p></div>`).join("")}</div></section>`:""}
+  <section class="card"><h2>다가오는 일정</h2><p class="sub">미국 지표는 한국 시간으로 발표일 밤(22:30 전후), FOMC는 다음 날 새벽 4시에 나옵니다. 발표 다음 날 저녁 자동 업데이트에 반응이 반영됩니다.</p>
+  ${up.length?`<div class="scroll"><table><thead><tr><th>발표일</th><th>구분</th><th style="text-align:left">일정</th><th>중요도</th><th>남은 날</th></tr></thead><tbody>${up.map(c=>`<tr><td>${c.date}</td><td>${c.kind==="policy"?"통화정책":"미국 지표"}</td><td style="text-align:left">${esc(c.name)}</td><td>${star(c.imp)}</td><td><span class="dday">${dd(c.date)===0?"오늘":"D-"+dd(c.date)}</span></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">예정된 일정이 없습니다.</div>'}</section>
+  <section class="card"><h2>최근 발표와 시장 반응</h2><p class="sub">미국 금리·S&P500은 발표일 종가 기준, 국고 3년·코스피는 발표 다음 한국 거래일 기준 변화입니다.</p>
+  <div class="scroll"><table><thead><tr><th>발표일</th><th style="text-align:left">일정</th><th>미국 2년</th><th>미국 10년</th><th>S&P500</th><th>국고 3년(익일)</th><th>코스피(익일)</th></tr></thead><tbody>
+  ${past.map(c=>{const r=relReact(c);return `<tr><td>${c.date}</td><td style="text-align:left">${esc(c.name)}</td><td class="${cls(r.u2)}">${f1(r.u2,"bp")}</td><td class="${cls(r.u10)}">${f1(r.u10,"bp")}</td><td class="${cls(r.spx)}">${f1(r.spx,"%",2)}</td><td class="${cls(r.k3)}">${f1(r.k3,"bp")}</td><td class="${cls(r.ks)}">${f1(r.ks,"%",2)}</td></tr>`}).join("")}</tbody></table></div></section>`;
+  document.querySelectorAll(".sectabs button").forEach(b=>b.onclick=()=>{ecoF=b.dataset.f;vEco()});
 }
 
 /* ---------- helpers for text from data (escape) ---------- */
@@ -503,7 +523,7 @@ const viewTag=v=>v?`<span class="tag ${/강세|상승|개선/.test(v)?"t-hi":/�
 let cmtIdx=0,cmtSec="all",libSel=null,libSer="국고채 3년";
 function deepHTML(C){
   const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
-  return `${(C.what&&C.what.length)||(C.why&&C.why.length)?`<section class="card"><h2>${esc(C.headline)}</h2><p class="cm-sum">${esc(C.summary)}</p><div class="grid2"><div><h3>무슨 일이 있었나</h3><ul>${li(C.what)}</ul></div><div><h3>시장이 이렇게 반응한 이유</h3><ul>${li(C.why)}</ul></div></div></section>`:""}
+  return `${C.releases&&C.releases.length?`<section class="card"><h2>지표·정책 발표 리뷰</h2><div class="cards">${C.releases.map(r=>`<div class="mini"><div class="mini-h">${esc(r.name)} <span class="note" style="margin:0">${esc(r.date)}</span></div>${r.result?`<p><b>결과</b> ${esc(r.result)}</p>`:""}<p><b>시장 반응</b> ${esc(r.reaction||"")}</p><p class="act"><b>의미</b> ${esc(r.implication||"")}</p></div>`).join("")}</div></section>`:""}${(C.what&&C.what.length)||(C.why&&C.why.length)?`<section class="card"><h2>${esc(C.headline)}</h2><p class="cm-sum">${esc(C.summary)}</p><div class="grid2"><div><h3>무슨 일이 있었나</h3><ul>${li(C.what)}</ul></div><div><h3>시장이 이렇게 반응한 이유</h3><ul>${li(C.why)}</ul></div></div></section>`:""}
     ${C.triggers&&C.triggers.length?`<section class="card"><h2>평소보다 크게 움직인 지표</h2><p class="sub">최근 1년 평소 변동폭과 비교했습니다.</p><ul class="trig">${li(C.triggers)}</ul></section>`:""}
     ${C.analogs&&C.analogs.length?`<section class="card"><h2>과거 비슷한 사례</h2><p class="sub">지금과 비슷한 과거 사건과 비교했습니다. 표의 숫자는 실제 데이터로 계산한 당시 시장 반응입니다.</p>
       ${C.analogs.map(a=>{const e=evById(a.id);if(!e)return"";return `<div class="analog"><h3>${esc(e.name)} <span class="note">${e.date}</span></h3><p class="note" style="margin:0 0 8px">${esc(e.desc)}</p>
@@ -541,7 +561,7 @@ function vCmt(){
   }
   const strip=[["국고채 3년","lvl"],["국고채 10년","lvl"],["AA","sp","AA- 스프레드"],["코스피","pct"],["원/달러 환율","pct","원/달러"],["미국채 10년","lvl"],["WTI 유가","pct"]].map(statTile).join("");
   $("#view").innerHTML=`<section class="card hero">
-      <div class="cm-head"><span class="tag t-ai">데일리</span><span class="note" style="margin:0">${esc(C.data_date||"")} 기준 · 작성 ${esc(C.written||"")}</span>
+      <div class="cm-head"><span class="tag t-ai">${C.mode==="data"?"데이터 브리핑":"데일리"}</span><span class="note" style="margin:0">${esc(C.data_date||"")} 기준 · 작성 ${esc(C.written||"")}</span>
       ${H.length>1?`<select id="ch" aria-label="지난 코멘트">${H.map((h,i)=>`<option value="${i}" ${i===cmtIdx?"selected":""}>${esc(h.data_date||"")} · ${esc((h.headline||"").slice(0,26))}</option>`).join("")}</select>`:""}</div>
       <h2 class="cm-title">${esc(C.headline)}</h2><p class="cm-sum">${esc(C.summary)}</p>
       ${C.key&&C.key.length?`<div class="keybox"><b>오늘의 핵심</b><ol>${li(C.key)}</ol></div>`:""}
@@ -561,10 +581,10 @@ function vCmt(){
 function vLib(){
   if(!libSel)libSel=EVENTS[EVENTS.length-1].id;
   const e=evById(libSel);
-  $("#view").innerHTML=playbookHTML()+`<section class="card"><h2>과거 사건 라이브러리</h2><p class="sub">큰 사건 ${EVENTS.length}개(금리 결정·주식 급락·지정학·신용 사건)와 그때 한국·미국 금리, 스프레드, 원화, 주가가 어떻게 움직였는지 실제 데이터로 계산했습니다.</p>
+  $("#view").innerHTML=playbookHTML()+`<section class="card"><h2>과거 사건 라이브러리</h2><p class="sub">큰 사건 ${EVENTS.length}개(금리 결정·주식 급락·지정학·신용 사건, 새 사건은 데일리 업데이트 때 자동 추가)와 그때 한국·미국 금리, 스프레드, 원화, 주가가 어떻게 움직였는지 실제 데이터로 계산했습니다.</p>
     <div class="form" style="grid-template-columns:2fr 1fr"><label>사건<select id="ls">${[...EVENTS].reverse().map(x=>`<option value="${x.id}" ${x.id===libSel?"selected":""}>${x.date} · ${esc(x.name)}</option>`).join("")}</select></label>
     <label>차트 지표<select id="lser">${[["국고채 3년"],["국고채 10년"],["AA","회사채 AA- 스프레드"],["미국채 10년"],["원/달러 환율"],["코스피"],["S&P500"]].map(([k,n])=>`<option value="${k}" ${k===libSer?"selected":""}>${n||k}</option>`).join("")}</select></label></div>
-    <p style="margin:4px 0 10px"><span class="tag t-mid">${esc(e.cat)}</span> ${esc(e.desc)}</p>${rxTable(e)}
+    <p style="margin:4px 0 10px"><span class="tag t-mid">${esc(e.cat)}</span>${e.auto?' <span class="tag t-ai">자동 추가</span>':""} ${esc(e.desc)}</p>${rxTable(e)}
     <div id="lc" style="margin-top:12px"></div><p class="note">차트 기간: 사건 1개월 전 ~ 3개월 후. 사건일 ${e.date}.</p></section>`;
   document.querySelectorAll(".lk").forEach(b=>b.onclick=()=>{libSel=b.dataset.ev;vLib();$("#ls").scrollIntoView({block:"center"})});
   $("#ls").onchange=x=>{libSel=x.target.value;vLib();$("#ls").scrollIntoView({block:"center"})};
@@ -591,6 +611,7 @@ function render(){
 }
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&VIEWS[h]&&h!==cur){cur=h;render()}});
 fetch("bond_data.json").then(r=>r.json()).then(j=>{D=j;
+  (j.events_extra||[]).forEach(e=>{if(e&&e.id&&!EVENTS.some(x=>x.id===e.id))EVENTS.push(e)});EVENTS.sort((x,y)=>x.date<y.date?-1:1);
   if(!document.querySelector("#seo li"))$("#seo").style.display="none";
   const gc=(j.site||{}).goatcounter;if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!location.hostname.endsWith("claude.ai")){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${gc}.goatcounter.com/count`;document.head.appendChild(sc)}const h=location.hash.slice(1);if(VIEWS[h])cur=h;$("#hdr").textContent=`한국은행·공공데이터포털·DART·FRED 공개 데이터 · 기준일 ${lastDate()} · 업데이트 ${j.updated}`;render()})
  .catch(()=>{$("#hdr").textContent="bond_data.json 파일을 불러오지 못했습니다.";$("#view").innerHTML='<div class="card empty">같은 폴더에 bond_data.json이 있어야 합니다.</div>'});
