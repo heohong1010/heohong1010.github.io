@@ -368,7 +368,8 @@ if raw:
     except Exception as e:
         print("   - 연준 보도자료 읽기 실패:", e)
 
-out = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "series": series, "meta": meta,
+KST = dt.timezone(dt.timedelta(hours=9))
+out = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "series": series, "meta": meta,
        "calendar": calendar, "bonds": bonds, "bondinfo": bondinfo, "issuers": issuers, "news": news}
 (HERE / "bond_data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (HERE / "bond_api_debug.txt").write_text(json.dumps(debug, ensure_ascii=False, indent=1, default=str)[:20000], encoding="utf-8")

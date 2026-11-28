@@ -511,7 +511,7 @@ def main(force=False):
     else:
         rows, trig = snapshot(S)
         rx = reactions(S)
-        today = dt.date.today().isoformat()
+        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
         cal = [c for c in D.get("calendar", []) if today <= c["date"] <= add_days(today, 21)]
         lib = [{**e, "reaction": rx.get(e["id"], {})} for e in EVENTS]
         user = (f"오늘 날짜: {today} (한국시간). 데이터 마지막 날짜: {S_last}.\n\n"
@@ -529,7 +529,7 @@ def main(force=False):
             print("   (코멘트) 실패, 이전 코멘트를 유지합니다:", e)
             c = None
         if c:
-            c.update({"data_date": S_last, "written": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": MODEL,
+            c.update({"data_date": S_last, "written": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M"), "model": MODEL,
                       "triggers": trig})
             hist = [h for h in hist if h.get("data_date") != S_last]
             hist.insert(0, c); hist = hist[:60]

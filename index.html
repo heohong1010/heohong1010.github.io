@@ -92,8 +92,9 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight
 .st-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0} .strip{margin-bottom:0}
 .st{border:1px solid var(--line);padding:9px 11px;background:#fff} .st-k{font-size:.76rem;color:var(--muted)} .st-v{font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums}
 .st-c{font-size:.8rem;font-variant-numeric:tabular-nums} .st-c span{color:#aaa;margin-left:4px} .st-c.up{color:var(--up)} .st-c.dn{color:var(--down)}
-.sectabs{display:flex;gap:0;border-bottom:2px solid #222;margin:6px 0 16px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:3}
-.sectabs button{border:0;background:transparent;padding:12px 18px;font:inherit;font-size:.98rem;color:#666;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.sectabs{display:flex;gap:0;border-bottom:2px solid #222;margin:6px 0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+.sectabs button{border:0;background:transparent;padding:12px 18px;font:inherit;font-size:.98rem;color:#666;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.sectabs::-webkit-scrollbar{display:none}
 .sectabs button[aria-pressed="true"]{color:#111;font-weight:700;border-bottom-color:var(--accent2)}
 .sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:16px}
 .sec-card{background:#fff;border:1px solid var(--line);padding:18px 20px;cursor:pointer;display:flex;flex-direction:column;transition:border-color .15s}
