@@ -655,7 +655,12 @@ def auto_comment(D, S, today, recent, cal):
     ch = [c for _, c, _ in T.values() if c is not None]
     rng = "전 구간" if ch and (all(c < -0.3 for c in ch) or all(c > 0.3 for c in ch)) else ("단기물 위주" if abs(k3 or 0) > abs(k10 or 0) + 1 else "장기물 위주" if abs(k10 or 0) > abs(k3 or 0) + 1 else "")
     updn = "하락" if ((k3 or 0) + (k10 or 0)) < 0 else "상승"
-    # 원인 추정(데이터로 확인되는 것만)
+    # 원인 추정(데이터로 확인되는 것만). 국고채 기준일과 날짜가 맞는 지표만 원인으로 씀
+    kd = k3L[0] if k3L else today
+    fresh = lambda L, lag=0: bool(L) and L[0] >= add_days(kd, -lag)
+    ks_d = ks if fresh(ksL) else None; fx_d = fx if fresh(fxL) else None
+    oil_d = oil if fresh(oilL, 3) else None; u10_d = u10 if fresh(u10L, 4) else None
+    stale = [n for n, L, lag in (("코스피", ksL, 0), ("원/달러", fxL, 0), ("美 국채", u10L, 4)) if L and not fresh(L, lag)]
     drv = []
     if base and k3L:
         for j in range(len(base) - 1, 0, -1):
@@ -664,17 +669,17 @@ def auto_comment(D, S, today, recent, cal):
                     bpch = round((base[j][1] - base[j-1][1]) * 100)
                     drv.append(f"{_md(base[j][0])} 금통위 기준금리 {abs(bpch)}bp {'인상' if bpch > 0 else '인하'}({base[j][1]:.2f}%) 여파")
                 break
-    if u10 is not None and k10 is not None and abs(u10) >= 3 and u10 * k10 > 0:
-        drv.append(f"간밤 美 국채 10년물 {abs(u10):.1f}bp {'하락' if u10 < 0 else '상승'}에 연동")
-    if ks is not None and k3 is not None and ks <= -1.5 and k3 < 0: drv.append(f"국내 증시 약세({_pc(ks)})에 따른 안전자산 선호")
-    if ks is not None and k3 is not None and ks >= 1.5 and k3 > 0: drv.append(f"증시 강세({_pc(ks)})로 위험선호 회복")
-    if fx is not None and k10 is not None and fx >= 0.5 and k10 > 0: drv.append("원화 약세에 따른 외국인 수급 부담")
-    if oil is not None and k10 is not None and oil >= 2 and k10 > 0: drv.append(f"유가 상승({_pc(oil)})에 따른 물가 부담")
+    if u10_d is not None and k10 is not None and abs(u10_d) >= 3 and u10_d * k10 > 0:
+        drv.append(f"간밤 美 국채 10년물 {abs(u10_d):.1f}bp {'하락' if u10_d < 0 else '상승'}에 연동")
+    if ks_d is not None and k3 is not None and ks_d <= -1.5 and k3 < 0: drv.append(f"국내 증시 약세({_pc(ks_d)})에 따른 안전자산 선호")
+    if ks_d is not None and k3 is not None and ks_d >= 1.5 and k3 > 0: drv.append(f"증시 강세({_pc(ks_d)})로 위험선호 회복")
+    if fx_d is not None and k10 is not None and fx_d >= 0.5 and k10 > 0: drv.append("원화 약세에 따른 외국인 수급 부담")
+    if oil_d is not None and k10 is not None and oil_d >= 2 and k10 > 0: drv.append(f"유가 상승({_pc(oil_d)})에 따른 물가 부담")
     pol = next((c for c in cal if any(x in c["name"] for x in ("금통위", "FOMC"))), None)
     pold = (dt.date.fromisoformat(pol["date"]) - dt.date.fromisoformat(today)).days if pol else None
     if pol and pold is not None and pold <= 5 and abs(k3 or 0) < 1.5: drv.append(f"{_md(pol['date'])} {pol['name'].split('(')[0].strip()} 앞둔 관망세")
-    if u10 is not None and k10 is not None and abs(u10) >= 3 and u10 * k10 < 0 and abs(k10) >= 1:
-        contra = f"美 국채 {'강세' if u10 < 0 else '약세'}({_bp(u10)})에도 불구하고 "
+    if u10_d is not None and k10 is not None and abs(u10_d) >= 3 and u10_d * k10 < 0 and abs(k10) >= 1:
+        contra = f"美 국채 {'강세' if u10_d < 0 else '약세'}({_bp(u10_d)})에도 불구하고 "
     else: contra = ""
     if not drv: drv.append("뚜렷한 방향성 재료 부재 속 수급 장세")
     wrap = f"국고채 금리는 {contra}{' 및 '.join(drv[:2])} 속 {rng + ' ' if rng else ''}{updn if tone not in ('보합',) else '보합권'} 마감({tone})."
@@ -684,6 +689,7 @@ def auto_comment(D, S, today, recent, cal):
     head = f"국고채 {tone}, 커브 {shape}" + (f" · 3년 {k3L[1]:.3f}%({_bp(k3)})" if k3L else "")
     summ = wrap + (f" 3년물 {k3L[1]:.3f}%, 10년물 {k10L[1]:.3f}% 기록." if k3L and k10L else "") + \
            (f" 3/10년 스프레드 {sp310:.1f}bp({_bp(d310)})로 {shape}." if sp310 is not None and shape else "")
+    if stale: summ += f" ※ {', '.join(stale)}는 마지막 자료가 국고채 기준일({_md(kd)})보다 이전 날짜라 원인 분석에서 제외."
     def sec(sector, view, headline, summary, points, bond=None, watch=None, action=None):
         return {"sector": sector, "view": view, "headline": headline, "summary": summary, "points": [p for p in points if p],
                 "bond": bond, "watch": watch or [], "action": action}

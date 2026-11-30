@@ -159,6 +159,28 @@ for label, sid in WANT_US.items():
         series[label] = data; meta[label] = {"src": "FRED", "code": sid, "country": "US"}
         print(f"   - {label}: {len(data)}일")
 
+# ---------- 3-1) 미국 주요 지표 실제치(최근 발표값과 이전값) ----------
+MACRO = {  # 이름: (FRED 코드, 변환, 단위)
+    "소비자물가(CPI)": ("CPIAUCSL", "yoy", "% 전년비"), "근원 CPI": ("CPILFESL", "yoy", "% 전년비"),
+    "개인소비지출(PCE)": ("PCEPI", "yoy", "% 전년비"), "근원 PCE": ("PCEPILFE", "yoy", "% 전년비"),
+    "고용보고서": ("PAYEMS", "diff", "천명 증감"), "실업률": ("UNRATE", "lvl", "%"),
+    "GDP": ("A191RL1Q225SBEA", "lvl", "% 전기비 연율"), "생산자물가(PPI)": ("PPIFIS", "yoy", "% 전년비"),
+    "소매판매": ("RSAFS", "mom", "% 전월비")}
+macro = {}
+for name, (sid, how, unit) in MACRO.items():
+    try:
+        d = fred(sid)
+        if len(d) < 14: continue
+        vals = []
+        for k in range(len(d) - 1, max(len(d) - 4, 12) - 1, -1):
+            x, x1, x12 = d[k][1], d[k - 1][1], d[k - 12][1]
+            v = {"yoy": (x / x12 - 1) * 100, "mom": (x / x1 - 1) * 100, "diff": x - x1, "lvl": x}[how]
+            vals.append({"period": d[k][0][:7], "v": round(v, 1 if how != "diff" else 0)})
+        macro[name] = {"unit": unit, "obs": vals, "code": sid}
+    except Exception:
+        pass
+print(f"   - 미국 지표 실제치 {len(macro)}개")
+
 # ---------- 4) 미국 지표 발표 일정 (앞으로 예정된 날짜 포함) ----------
 print("[3/7] 미국 경제지표 발표 일정 받는 중...")
 RELEASES = {"소비자물가(CPI)": (10, 3), "고용보고서": (50, 3), "개인소비지출(PCE)": (54, 3), "GDP": (53, 2),
@@ -397,6 +419,32 @@ try:   # 최신값을 위해 yfinance 를 먼저 시도
         pass
 except Exception as e:
     print("   - yfinance 사용 불가:", str(e)[:80])
+# 한국 지표는 한국은행 ECOS 일별 자료로 맞춤(국고채와 같은 날짜 기준이 되도록)
+def ecos_find(stat, keys):
+    for it in ecos_items(stat):
+        if it.get("CYCLE") not in (None, "D"): continue
+        nm = it.get("ITEM_NAME", "").replace(" ", "")
+        if all(k in nm for k in keys): return it["ITEM_CODE"]
+    return None
+for stat, keys, label, fb_code in [("731Y001", ["미국달러"], "원/달러 환율", "0000001"), ("802Y001", ["KOSPI"], "코스피", "0001000")]:
+    try:
+        code = ecos_find(stat, keys) or fb_code
+        data = ecos_series(stat, code, START.replace("-", ""), today)
+        old = series.get(label, [])
+        if data and (not old or data[-1][0] >= old[-1][0]):
+            series[label] = data; meta[label] = {"src": "한국은행 ECOS", "code": f"{stat}/{code}", "country": "KR"}
+            print(f"   - {label}: ECOS 일별 {len(data)}일 (마지막 {data[-1][0]})")
+    except Exception as e:
+        print(f"   - {label} ECOS 건너뜀:", str(e)[:80])
+# yfinance 가 막히면 FRED 무료 시계열로 보충(더 최신이면 교체)
+for label, sid in {"S&P500": "SP500", "WTI 유가": "DCOILWTICO"}.items():
+    try:
+        data = fred(sid); old = series.get(label, [])
+        if data and (not old or data[-1][0] > old[-1][0]):
+            series[label] = data; meta[label] = {"src": "FRED", "code": sid, "country": "US"}
+            print(f"   - {label}: FRED로 보충 (마지막 {data[-1][0]})")
+    except Exception:
+        pass
 pc = HERE / "prices.csv"
 if got < 5 and pc.exists():   # yfinance 가 안 되면 기존 prices.csv 로 채움
     import csv
@@ -422,7 +470,7 @@ if raw:
 
 KST = dt.timezone(dt.timedelta(hours=9))
 out = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "series": series, "meta": meta,
-       "calendar": calendar, "bonds": bonds, "bondinfo": bondinfo, "issuers": issuers, "news": news}
+       "calendar": calendar, "bonds": bonds, "bondinfo": bondinfo, "issuers": issuers, "news": news, "macro": macro}
 (HERE / "bond_data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (HERE / "bond_api_debug.txt").write_text(json.dumps(debug, ensure_ascii=False, indent=1, default=str)[:20000], encoding="utf-8")
 if (HERE / "strategy.py").exists():
