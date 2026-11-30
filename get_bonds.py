@@ -83,6 +83,9 @@ WANT_KR = [  # (이름에 들어갈 글자, 화면에 쓸 이름)
     ("국고채(50년)", "국고채 50년"),
     ("회사채(3년, AA-)", "회사채 3년 AA-"),
     ("회사채(3년, BBB-)", "회사채 3년 BBB-"),
+    ("CP(91일)", "CP(91일)"),            # 단기 크레딧(CP-CD 스프레드)용
+    ("KORIBOR(3개월)", "KORIBOR(3개월)"),
+    ("산금채(1년)", "산금채 1년"),
 ]
 
 def ecos_items(stat):
@@ -158,18 +161,21 @@ for label, sid in WANT_US.items():
 
 # ---------- 4) 미국 지표 발표 일정 (앞으로 예정된 날짜 포함) ----------
 print("[3/7] 미국 경제지표 발표 일정 받는 중...")
-RELEASES = {"소비자물가(CPI)": 10, "고용보고서": 50, "개인소비지출(PCE)": 54, "GDP": 53}
+RELEASES = {"소비자물가(CPI)": (10, 3), "고용보고서": (50, 3), "개인소비지출(PCE)": (54, 3), "GDP": (53, 2),
+            "생산자물가(PPI)": (46, 2), "소매판매": (9, 2), "산업생산": (13, 1), "구인·이직(JOLTS)": (192, 1),
+            "주택착공": (27, 1), "미시간대 소비자심리": (91, 1), "고용비용지수(ECI)": (11, 1)}
 calendar = []
 since = (dt.date.today() - dt.timedelta(days=120)).isoformat()
-for label, rid in RELEASES.items():
+for label, (rid, imp) in RELEASES.items():
     q = urllib.parse.urlencode({"release_id": rid, "api_key": FRED_KEY, "file_type": "json",
                                 "realtime_start": since, "realtime_end": "9999-12-31",
                                 "include_release_dates_with_no_data": "true", "sort_order": "asc"})
     j = get_json("https://api.stlouisfed.org/fred/release/dates?" + q) or {}
     for d in j.get("release_dates", []):
-        calendar.append({"date": d["date"], "name": label})
-calendar = sorted({(c["date"], c["name"]) for c in calendar})
-calendar = [{"date": d, "name": n} for d, n in calendar]
+        calendar.append({"date": d["date"], "name": label, "imp": imp})
+_seen = {}
+for c in calendar: _seen[(c["date"], c["name"])] = c
+calendar = sorted(_seen.values(), key=lambda c: (c["date"], -c["imp"]))
 print(f"   - 일정 {len(calendar)}건")
 
 import zipfile, io, xml.etree.ElementTree as ET
@@ -271,6 +277,52 @@ if has(DATA_GO_KR_KEY):
                     if done % 50 == 0: print(f"     {done}/{len(todo)}")
             cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
         bondinfo = {b["isinCd"]: cache[b["isinCd"]] for b in cand if b["isinCd"] in cache}
+        # ---- 물가연동국고채 실질금리 → BEI(국고 10년 − 물가채) 시계열 ----
+        try:
+            bei_f = HERE / "bei_hist.json"
+            try: bei = json.loads(bei_f.read_text(encoding="utf-8"))
+            except Exception: bei = {}
+            def pick(rows_):
+                byday = {}
+                for r in rows_:
+                    if "물가" not in str(r.get("itmsNm", "")): continue
+                    try: y = float(r.get("clprBnfRt") or 0)
+                    except Exception: y = 0
+                    if not (-3 < y < 8) or y == 0 or float(r.get("trqu") or 0) <= 0: continue
+                    k = (1 if r.get("itmsCtg") == "지표" else 0, float(r.get("trPrc") or 0))
+                    d = str(r.get("basDt"))
+                    if d not in byday or k > byday[d][0]: byday[d] = (k, {"real": y, "nm": r.get("itmsNm")})
+                return {d: v for d, (k, v) in byday.items()}
+            bei.update(pick(rows))
+            if len(bei) < 300:                       # 처음 한 번: 과거 시세를 연도별로 받아 채움
+                print("   - 물가채 과거 시세 받는 중... (처음 한 번만)")
+                for yr in range(int(START[:4]), dt.date.today().year + 1):
+                    got_rows, page = [], 1
+                    while page <= 40:
+                        res, txt = gov(ep_ok, {"numOfRows": 1000, "pageNo": page, "likeItmsNm": "물가",
+                                               "beginBasDt": f"{yr}0101", "endBasDt": f"{yr}1231"})
+                        if not res or not res["items"]: break
+                        its = res["items"]
+                        if page == 1 and sum("물가" in str(x.get("itmsNm", "")) for x in its) < len(its) * 0.5:
+                            print("   - 이름 검색(likeItmsNm)이 지원되지 않아 과거 BEI는 건너뜁니다."); page = 99; break
+                        got_rows += its
+                        if len(got_rows) >= res["total"]: break
+                        page += 1
+                    bei.update(pick(got_rows))
+                    if page == 99: break
+            bei_f.write_text(json.dumps(dict(sorted(bei.items())), ensure_ascii=False), encoding="utf-8")
+            nom = dict(series.get("국고채 10년", []))
+            real = [[f"{d[:4]}-{d[4:6]}-{d[6:]}", v["real"]] for d, v in sorted(bei.items())]
+            if real:
+                series["물가채 10년(실질)"] = real
+                meta["물가채 10년(실질)"] = {"src": "공공데이터포털(KRX 장내 시세)", "code": "물가연동국고채 지표·최다거래 종목", "country": "KR"}
+                b_ = [[d, round(nom[d] - y, 3)] for d, y in real if d in nom]
+                if b_:
+                    series["BEI 10년"] = b_
+                    meta["BEI 10년"] = {"src": "계산: 국고채 10년 − 물가채 실질금리", "code": "BEI", "country": "KR"}
+                print(f"   - 물가채 BEI: {len(b_)}일")
+        except Exception as e:
+            print("   - 물가채 BEI 건너뜀:", e)
         debug["info_sample"] = list(bondinfo.values())[:3]
         print(f"   - 기본정보 {len(bondinfo)}개")
 else:
@@ -373,6 +425,13 @@ out = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "series": ser
        "calendar": calendar, "bonds": bonds, "bondinfo": bondinfo, "issuers": issuers, "news": news}
 (HERE / "bond_data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (HERE / "bond_api_debug.txt").write_text(json.dumps(debug, ensure_ascii=False, indent=1, default=str)[:20000], encoding="utf-8")
+if (HERE / "strategy.py").exists():
+    print("[+] 포지셔닝 뷰 계산")
+    try:
+        sys.path.insert(0, str(HERE)); import strategy
+        strategy.main()
+    except Exception as e:
+        print("   (포지셔닝) 건너뜀:", e)
 # ---------- AI 시장 코멘트 (comment.py 가 같은 폴더에 있고 내키.txt 에 ANTHROPIC 키가 있을 때만) ----------
 if (HERE / "comment.py").exists():
     print("[+] AI 시장 코멘트")

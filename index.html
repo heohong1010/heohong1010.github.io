@@ -105,6 +105,24 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight
 .imp{color:#e0a800;letter-spacing:1px;font-size:.8rem}.imp i{color:#ddd;font-style:normal}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .dday{display:inline-block;min-width:52px;text-align:center;border-radius:6px;padding:1px 6px;font-size:.78rem;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700}
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0 4px}.reg>div{border:1px solid var(--line);padding:9px 11px;background:#fff}
+.reg .k{font-size:.75rem;color:var(--muted)}.reg .v{font-weight:700}.reg .d{font-size:.76rem;color:var(--muted)}
+.warn{border-left:4px solid var(--up);background:#fff4f3;padding:10px 14px;margin:0 0 10px}.warn b{color:var(--up);margin-right:6px}
+.house{font-size:1.15rem;font-weight:700;line-height:1.6;margin:2px 0 10px}
+.rbx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px;font-size:.9rem}.rbx .bar{width:180px;margin:0}
+.board td{white-space:normal;vertical-align:middle}.board tr[data-id]{cursor:pointer}.board tr[data-id]:hover td{background:#f7f8f9}.board tr.on td{background:#f2f7f4}
+.board .ax b{display:block}.board .ax small{color:var(--muted);font-size:.76rem}
+.scale{display:grid;grid-template-columns:auto repeat(5,22px) auto;align-items:center;gap:3px;justify-content:center;font-size:.74rem;color:var(--muted)}
+.scale i{height:14px;background:var(--grid);border-radius:3px}.scale i.mid{background:#dfe2e6}.scale i.on{background:#222}.scale span:first-child{text-align:right;min-width:52px}.scale span:last-child{text-align:left;min-width:52px}
+.cv{letter-spacing:2px;color:#222}.cv i{color:#ccc;font-style:normal}
+.why2{list-style:none;padding:0;margin:6px 0 10px}.why2 li{padding:4px 0;line-height:1.6;font-size:.92rem;display:flex;gap:8px;align-items:baseline}
+.why2 em{font-style:normal;font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.why2 em.p{color:#fff;background:#222;border-color:#222}.why2 em.m{color:#222;background:#fff;border-color:#222}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:.9rem;line-height:1.6;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0}
+td.hl{font-weight:700;background:#f2f7f4}
+@media (max-width:600px){.board .q,.board .chg{display:none}.scale{grid-template-columns:repeat(5,16px)}.scale span{display:none}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.press{list-style:none;padding:0;margin:0}.press li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.55}.press a{color:var(--ink,#111);text-decoration:none}.press a:hover{text-decoration:underline}
+.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden;margin:4px 0 2px}.bar i{display:block;height:100%;background:var(--accent2)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -122,6 +140,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <script>
 const TABS=[
   {id:"mon",name:"시장 현황",code:"BTMM"},
+  {id:"pos",name:"포지셔닝 뷰",code:"VIEW"},
   {id:"cmt",name:"마켓 코멘트",code:"CMT"},
   {id:"lib",name:"사건·대응",code:"LIB"},
   {id:"crv",name:"수익률 곡선",code:"GC"},
@@ -510,7 +529,8 @@ const SECTORS=[
  {id:"equity",k:"주식",stats:[["코스피","pct"],["S&P500","pct"]],hold:/주식/},
  {id:"fx",k:"외환",stats:[["원/달러 환율","pct","원/달러"],["달러인덱스","pct"]],hold:/달러|환/},
  {id:"cmdty",k:"원자재",stats:[["WTI 유가","pct"],["금","pct"]],hold:/유가|원자재|금/},
- {id:"global",k:"해외·미국",stats:[["미국채 2년","lvl"],["미국채 10년","lvl"],["미국 정책금리 상단","lvl"]],hold:/미국채/}];
+ {id:"global",k:"해외·미국",stats:[["미국채 2년","lvl"],["미국채 10년","lvl"],["미국 정책금리 상단","lvl"]],hold:/미국채/},
+ {id:"strat",k:"전략",stats:[["IRS 3년(모델)","lvl"],["BEI 10년","lvl"]],hold:/^$/}];
 const secOf=n=>SECTORS.find(s=>s.k===n)||SECTORS.find(s=>n&&n.includes(s.k.split("·")[0]));
 function statTile([key,kind,label]){
   const a=key==="BBB"?diffSeries(S("회사채 3년 BBB-"),S("국고채 3년")):rxArr(key);if(!a||a.length<2)return"";
@@ -566,6 +586,10 @@ function vCmt(){
       <h2 class="cm-title">${esc(C.headline)}</h2><p class="cm-sum">${esc(C.summary)}</p>
       ${C.key&&C.key.length?`<div class="keybox"><b>오늘의 핵심</b><ol>${li(C.key)}</ol></div>`:""}
       <div class="st-row strip">${strip}</div></section>
+    ${C.press&&C.press.length?`<section class="card"><h2>언론 보도로 본 해석</h2><p class="sub">${esc(C.press_view||"")}</p>
+      ${C.press_themes&&C.press_themes.length?`<div class="chips" style="margin:0 0 10px">${C.press_themes.map(t=>`<span class="tag">${esc(t.theme)} ${t.n}건</span>`).join(" ")}</div>`:""}
+      <ul class="press">${C.press.map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="note" style="margin:0">${esc(x.source)} · ${esc(x.date.slice(5))}</span></li>`).join("")}</ul>
+      <p class="note">기사 제목과 링크만 모았으며 해석 재료는 제목의 단어로 분류했습니다. 원문은 각 언론사에서 확인하세요.</p></section>`:""}
     <nav class="sectabs" aria-label="분야 선택">${tabs.map(([id,n])=>`<button data-sec="${esc(id)}" aria-pressed="${cmtSec===id}">${esc(n)}</button>`).join("")}</nav>
     ${body}
     ${(C.watch&&C.watch.length)||(C.sources&&C.sources.length)?`<section class="card"><div class="grid2">${C.watch&&C.watch.length?`<div><h3>지켜볼 일정·지표</h3><ul>${li(C.watch)}</ul></div>`:""}
@@ -593,8 +617,60 @@ function vLib(){
   lineChart($("#lc"),[{name:libSer==="AA"?"AA- 스프레드":libSer,data:a.filter(p=>p[0]>=from&&p[0]<=to)}],{h:280,ydec:libSer==="코스피"||libSer==="S&P500"||libSer==="원/달러 환율"||libSer==="AA"?0:2,aria:"사건 전후 차트"});
 }
 
-const VIEWS={mon:vMon,cmt:vCmt,lib:vLib,crv:vCrv,gp:vGp,spr:vSpr,srch:vSrch,yas:vYas,fa:vFa,wei:vWei,eco:vEco,news:vNews};
-const ICO={mon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/>',
+let posSel=null;
+function vPos(){
+  const G=D.strategy;
+  if(!G||G.v!==2){$("#view").innerHTML='<div class="card empty">포지셔닝 데이터가 아직 없습니다. 다음 자동 업데이트(평일 18:30) 후 표시됩니다.</div>';return}
+  const X=G.axes; if(!posSel||!X.find(a=>a.id===posSel))posSel=X[0].id;
+  const scale=a=>`<div class="scale"><span>${esc(a.neg)}</span>${[-2,-1,0,1,2].map(k=>`<i class="${k===a.step?"on":k===0?"mid":""}"></i>`).join("")}<span>${esc(a.pos)}</span></div>`;
+  const cv=c=>{const n=c==="높음"?3:c==="보통"?2:1;return`<span class="cv" title="확신도 ${c}">${"●".repeat(n)}<i>${"●".repeat(3-n)}</i></span>`};
+  const chg=a=>a.prev==null?"–":a.prev===a.step?"유지":(a.step>a.prev?`<span style="color:var(--up)">▲ ${esc(a.pos)} 쪽</span>`:`<span style="color:var(--down)">▼ ${esc(a.neg)} 쪽</span>`);
+  const board=`<div class="scroll"><table class="board"><tr><th>축</th><th style="text-align:center">뷰</th><th style="text-align:left">판단</th><th>확신도</th><th class="chg">전일 대비</th></tr>${X.map(a=>`<tr data-id="${a.id}" class="${a.id===posSel?"on":""}"><td class="ax"><b>${esc(a.name)}</b><small class="q">${esc(a.q)}</small></td><td>${scale(a)}</td><td style="text-align:left;white-space:nowrap"><b>${esc(a.label)}</b></td><td>${cv(a.conv)}</td><td class="chg">${chg(a)}</td></tr>`).join("")}</table></div>`;
+  const a=X.find(x=>x.id===posSel),st=a.stats,bt=a.bt;
+  const sg=x=>(x>0?"+":"")+x;
+  const det=`<section class="card" id="pdet"><div class="cm-head"><span class="tag" style="background:#222;color:#fff;border-color:#222">${esc(a.label)}</span><span class="tag">확신도 ${a.conv}</span><span class="note" style="margin:0">점수 ${sg(a.score)} (−50 ${esc(a.neg)} ~ +50 ${esc(a.pos)})</span></div>
+   <h2>${esc(a.name)}</h2><p class="sub">${esc(a.q)}</p>
+   <div class="grid2"><div><h3>판단 근거</h3><ul class="why2">${a.why.map(w=>`<li><em class="${w.s>0?"p":w.s<0?"m":""}">${w.s>0?esc(a.pos):w.s<0?esc(a.neg):"참고"}</em><span>${esc(w.t)}</span></li>`).join("")}</ul>
+     <h3>실행</h3><p style="margin:0 0 12px;line-height:1.7">${esc(a.inst)}</p>
+     <h3>재검토 레벨</h3><ul class="pts" style="font-size:.9rem;margin-bottom:6px">${a.trig.map(t=>`<li>${esc(t)}</li>`).join("")||"<li>데이터 부족</li>"}</ul></div>
+   <div><h3>검증</h3><dl class="kv">
+     <dt>규칙 점수</dt><dd>${sg(a.rule)}${st?` → 유사 국면 보정 후 ${sg(a.score)}`:""}</dd>
+     ${st?`<dt>유사 국면</dt><dd>지금과 비슷했던 ${st.n}개 날짜에서 ${G.fwd}영업일 뒤 <b>${esc(a.pos)}</b> 쪽 수익 ${st.win}% · 평균 ${sg(st.avg)} · 중앙값 ${sg(st.med)} <span class="note">${esc(a.unit)}</span></dd>`:""}
+     ${bt?`<dt>규칙 백테스트</dt><dd>${bt.since}년 이후 ${G.fwd}영업일 간격 ${bt.n}회 중 뷰를 낸 ${bt.calls}회 적중률 <b>${bt.hit}%</b> · 평균 ${sg(bt.avg)} <span class="note">${esc(a.unit)}</span>${bt.hit<52?' <span class="tag t-lo">검증 약함 → 확신도 하향</span>':""}</dd>`:"<dt>규칙 백테스트</dt><dd>손익 자료가 없어 생략</dd>"}
+   </dl></div></div></section>`;
+  const carry=`<div class="scroll"><table><tr><th>만기</th><th>금리(%)</th><th>수정듀레이션</th><th>캐리(3M)</th><th>롤다운(3M)</th><th>합계(bp)</th><th>손익분기 금리상승</th></tr>${G.carry.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.y.toFixed(3)}</td><td>${r.md.toFixed(2)}</td><td>${r.carry.toFixed(1)}</td><td>${r.roll.toFixed(1)}</td><td class="${r.t===G.best_tot?"hl":""}">${r.tot.toFixed(1)}</td><td class="${r.t===G.best?"hl":""}">${r.be.toFixed(1)}bp</td></tr>`).join("")}</table></div>
+   <p class="note">3개월 보유 가정. 캐리 = (금리 − 콜금리 ${G.call.toFixed(2)}%) × 3개월, 롤다운 = 3개월 뒤 짧아진 만기의 커브상 금리 하락분 × 수정듀레이션, 손익분기 = 합계 ÷ 수정듀레이션(이만큼 금리가 올라도 본전). 2년 이상 중 합계 최대 ${esc(G.best_tot)}, 금리상승 버퍼 최대 ${esc(G.best)}.</p>`;
+  const tilt=`<table><tr><th>축</th><th>액티브 포지션</th><th style="text-align:left">비고</th></tr>${G.tilt.map(t=>`<tr><td>${esc(t.k)}</td><td>${esc(t.v)}</td><td style="text-align:left;white-space:normal">${esc(t.d)}</td></tr>`).join("")}</table>`;
+  const scen=`<table><tr><th>시나리오</th><th>손익(bp)</th><th>주 요인</th></tr>${G.scen.map(c=>`<tr><td style="white-space:normal">${esc(c.name)}</td><td class="${c.tot>0.05?"up":c.tot<-0.05?"dn":""}">${c.tot>0?"+":""}${c.tot.toFixed(1)}</td><td>${esc(c.top)}</td></tr>`).join("")}</table>`;
+  const nm=Object.fromEntries(X.map(x=>[x.id,x.name.split(" (")[0]]));
+  $("#view").innerHTML=`<section class="card hero"><div class="crumb" style="margin:0">하우스뷰 · 기준일 ${G.asof}</div><p class="house">${esc(G.house)}</p>
+    <div class="rbx"><b>리스크 버짓 ${G.rb}%</b><div class="bar"><i style="width:${G.rb}%"></i></div><span class="note" style="margin:0">${G.rbwhy.length?"평소 대비 포지션 크기. 감액 사유: "+esc(G.rbwhy.join(", ")):"평소 크기로 운용 가능"}</span></div>
+    ${G.warnings.map(w=>`<div class="warn"><b>⚠ ${esc(w.t)}</b>${esc(w.d)}</div>`).join("")}
+    <p style="margin:0;color:var(--muted);font-size:.9rem">시장 국면: ${esc(G.label)}</p>
+    <div class="reg">${G.chips.map(c=>`<div><div class="k">${esc(c.k)}</div><div class="v">${esc(c.v)}</div><div class="d">${esc(c.d)}</div></div>`).join("")}</div></section>
+   <section class="card"><h2>포지셔닝 보드</h2><p class="sub">운용 의사결정 축 ${X.length}개에 대해 벤치마크 대비 방향을 5단계로 표시합니다. 행을 누르면 근거·실행·재검토 레벨·검증 결과가 나옵니다.</p>${board}</section>${det}
+   <section class="card"><h2>만기별 캐리·롤다운</h2><p class="sub">듀레이션을 어디에 둘지 고를 때 보는 표입니다.</p>${carry}</section>
+   ${G.irs&&G.irs.length?`<section class="card"><h2>원화 IRS (모델)</h2><p class="sub">CD 91일과 고정금리를 교환하는 이자율스와프의 이론 금리입니다. 통안·국고 커브에서 3개월 선도금리를 뽑고, 오늘의 CD − 통안 91일 차이(${G.irs_basis}bp, 은행 신용 프리미엄)를 더해 예상 CD 경로를 만든 뒤 고정·변동 다리의 현재가치가 같아지는 금리를 계산했습니다.</p>
+    <div class="scroll"><table><tr><th>만기</th><th>모델 IRS(%)</th><th>국고(%)</th><th>스와프 스프레드</th><th>3개월 변화</th><th>리시브 캐리(3M)</th><th>롤다운(3M)</th><th>DV01(100억당)</th></tr>${G.irs.map(r=>`<tr><td>${r.t}</td><td>${r.irs.toFixed(3)}</td><td>${r.ktb==null?"–":r.ktb.toFixed(3)}</td><td>${r.ss==null?"–":bp(r.ss)}bp</td><td class="${cls(r.ch3m)}">${r.ch3m==null?"–":bp(r.ch3m)}bp</td><td>${bp(r.carry)}bp</td><td>${r.roll==null?"–":bp(r.roll)+"bp"}</td><td>${r.dv01.toFixed(0)}만원</td></tr>`).join("")}</table></div>
+    <p class="note">리시브(고정 수취·CD 지급) 기준. 캐리 = (IRS − CD ${G.cd.toFixed(2)}%) × 3개월, 페이는 부호 반대. 이론값이므로 실제 시장 IRS와는 수급(구조화채 헤지, 보험사 리시브, 외국인 CRS 등) 때문에 차이가 날 수 있고, 스와프 스프레드는 CD 베이시스를 반영한 근사치입니다. 3년·10년 모델 IRS는 금리 차트 탭에서 과거 추이를 볼 수 있습니다.</p></section>`:""}
+   <section class="card"><h2>액티브 포지션 예시와 시나리오 손익</h2><p class="sub">위 뷰를 리스크 버짓 ${G.rb}%로 반영했을 때의 예시 포지션(벤치마크 대비)과, 충격별 포트폴리오 손익(bp, 원금 대비)입니다.</p>
+    <div class="grid2"><div>${tilt}</div><div>${scen}</div></div><p class="note">한 단계당 듀레이션 0.25년, 크레딧 5%p, 해외채 4%p 등 고정 규칙으로 환산한 예시이며 실제 한도·벤치마크에 따라 달라집니다.</p></section>
+   <section class="card"><h2>다가오는 이벤트</h2>${G.events.length?`<div class="scroll"><table><tr><th>D-day</th><th style="text-align:left">일정</th><th style="text-align:left">영향 축</th><th style="text-align:left">대응</th></tr>${G.events.map(e=>`<tr><td><span class="dday">${e.dday===0?"오늘":"D-"+e.dday}</span></td><td style="text-align:left">${e.date.slice(5).replace("-","/")} ${esc(e.name)}</td><td style="text-align:left;white-space:normal">${e.axes.map(k=>esc(nm[k]||k)).join(", ")}</td><td style="text-align:left;white-space:normal">${esc(e.effect)}</td></tr>`).join("")}</table></div>`:'<p class="note">31일 안에 등록된 큰 일정이 없습니다.</p>'}</section>
+   <section class="card"><h2>방법론과 검증</h2>
+    <div class="scroll"><table><tr><th>축</th><th>표본</th><th>뷰 낸 횟수</th><th>적중률</th><th>평균 손익</th><th style="text-align:left">단위</th></tr>${X.filter(x=>x.bt).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.bt.n}</td><td>${x.bt.calls}</td><td class="${x.bt.hit>=55?"up":x.bt.hit<50?"dn":""}">${x.bt.hit}%</td><td>${x.bt.avg>0?"+":""}${x.bt.avg}</td><td style="text-align:left">${esc(x.unit)}</td></tr>`).join("")}</table></div>
+    <ul class="pts" style="font-size:.9rem;margin-top:10px">
+     <li>규칙 점수: 축마다 정책 사이클, 시장이 반영한 금리 경로(국고 3년·통안 1년 − 기준금리), 금리차·스프레드의 과거 3년 대비 위치(σ), 1개월 모멘텀, 위험선호, 변동성, 계절성을 더하고 뺍니다. ±8점 미만 중립, ±20점 이상 강한 뷰.</li>
+     <li>유사 국면 보정: 2015년 이후 지표 조합이 지금과 가장 비슷한 ${G.analog_dates.length}일(서로 20영업일 이상 떨어진 날)의 ${G.fwd}영업일 뒤 손익으로 점수를 조정합니다. 예: ${G.analog_dates.slice(0,5).join(", ")}.</li>
+     <li>백테스트: 위 표는 같은 규칙을 2016년부터 ${G.fwd}영업일 간격(겹치지 않게)으로 적용한 결과입니다. 적중률이 52% 미만인 축은 확신도를 한 단계 낮춥니다. 유사 국면 보정은 백테스트에 넣지 않았습니다.</li>
+     <li>손익 계산: 수정듀레이션은 날마다 그날 금리로 다시 계산합니다(이표 반년 지급 가정). 환헤지 비용은 커버드 금리평가(CIP)로 미국채 3개월 − CD 91일을 쓰며, 실제 FX 스와프 포인트와의 차이(스와프 베이시스)는 빠져 있습니다. 거래비용·세금도 제외했습니다.</li>
+     <li>물가채: KRX 장내 시세의 물가연동국고채 실질금리로 BEI(국고 10년 − 물가채)를 계산합니다. 거래가 없는 날은 빠지며, 자료가 150일 이상 쌓이기 전에는 유가·금으로 대신 판단하고 확신도를 '낮음'으로 둡니다.</li>
+     <li>IRS: 무료 공식 IRS 시세가 없어 국고·통안 커브와 CD로 이론 금리(모델 IRS)를 매일 직접 계산합니다. 페이·리시브 캐리와 DV01은 이 값으로 계산하며, 실제 시세와의 차이(수급에 따른 스와프 스프레드 변동)는 반영되지 않습니다.</li></ul>
+    <p class="note">공개 데이터 기반 참고 정보이며 투자 권유가 아닙니다. 계산 ${esc(G.written)}.</p></section>`;
+  document.querySelectorAll(".board tr[data-id]").forEach(r=>r.onclick=()=>{posSel=r.dataset.id;vPos();$("#pdet").scrollIntoView({block:"start",behavior:"smooth"})});
+}
+
+const VIEWS={mon:vMon,pos:vPos,cmt:vCmt,lib:vLib,crv:vCrv,gp:vGp,spr:vSpr,srch:vSrch,yas:vYas,fa:vFa,wei:vWei,eco:vEco,news:vNews};
+const ICO={pos:'<path d="M4 5h16M4 10h12M4 15h8M4 20h4"/>',mon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5"/>',
 lib:'<path d="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/>',
 cmt:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8.5 10h7M8.5 14h7M8.5 18h4"/>',
 crv:'<path d="M3 19c4-1 6-6 9-9s5-4 9-5"/><path d="M3 21h18"/>',gp:'<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
@@ -613,7 +689,7 @@ addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D&&VIEWS[h]
 fetch("bond_data.json").then(r=>r.json()).then(j=>{D=j;
   (j.events_extra||[]).forEach(e=>{if(e&&e.id&&!EVENTS.some(x=>x.id===e.id))EVENTS.push(e)});EVENTS.sort((x,y)=>x.date<y.date?-1:1);
   if(!document.querySelector("#seo li"))$("#seo").style.display="none";
-  const gc=(j.site||{}).goatcounter;if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!location.hostname.endsWith("claude.ai")){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${gc}.goatcounter.com/count`;document.head.appendChild(sc)}const h=location.hash.slice(1);if(VIEWS[h])cur=h;$("#hdr").textContent=`한국은행·공공데이터포털·DART·FRED 공개 데이터 · 기준일 ${lastDate()} · 업데이트 ${j.updated}`;render()})
+  const gc=(j.site||{}).goatcounter;if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!location.hostname.endsWith("claude.ai")){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${gc}.goatcounter.com/count`;document.head.appendChild(sc)}let h=location.hash.slice(1);if(h==="tier")h="pos";if(VIEWS[h])cur=h;$("#hdr").textContent=`한국은행·공공데이터포털·DART·FRED 공개 데이터 · 기준일 ${lastDate()} · 업데이트 ${j.updated}`;render()})
  .catch(()=>{$("#hdr").textContent="bond_data.json 파일을 불러오지 못했습니다.";$("#view").innerHTML='<div class="card empty">같은 폴더에 bond_data.json이 있어야 합니다.</div>'});
 </script>
 </body>
