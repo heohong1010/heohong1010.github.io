@@ -4,7 +4,7 @@
   "axes": {
    "dur": {
     "step": 0,
-    "score": 7.6
+    "score": 5.5
    },
    "curve": {
     "step": -1,
@@ -12,11 +12,11 @@
    },
    "ultra": {
     "step": 1,
-    "score": 19.9
+    "score": 18.1
    },
    "fly": {
     "step": 0,
-    "score": 5.7
+    "score": 7.8
    },
    "credit": {
     "step": 0,
@@ -32,15 +32,15 @@
    },
    "ust": {
     "step": 0,
-    "score": 2.7
+    "score": 4.5
    },
    "fx": {
-    "step": 1,
-    "score": 16.6
+    "step": 2,
+    "score": 20.9
    },
    "linker": {
     "step": 0,
-    "score": -2.2
+    "score": -2.1
    }
   }
  }
