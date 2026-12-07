@@ -1,5 +1,302 @@
 [
  {
+  "headline": "국고채 강세, 커브 불 플래트닝 · 3년 3.704%(-3.7bp)",
+  "summary": "국고채 금리는 간밤 美 국채 10년물 7.0bp 하락에 연동 속 전 구간 하락 마감(강세). 3년물 3.704%, 10년물 3.878% 기록. 3/10년 스프레드 17.4bp(-1.4bp)로 불 플래트닝. 언론 보도에서는 금통위·한은 통화정책·연준 통화정책이 재료로 지목됨(연합뉴스 등).",
+  "key": [
+   "국고 3년 3.704%(-3.7bp), 10년 3.878%(-5.1bp): 전 구간 강세",
+   "보도 해석: 최근 2일 Bloomberg.com, CNBC, 뉴스1, 뉴시스, 매일경제 등 33건의 보도 기준, 주요 재료로 금통위·한은 통화정책, 연준 통화정책, 환율 변동성 언급.",
+   "커브 불 플래트닝: 3/10년 17.4bp(-1.4bp) · 크레딧 AA- 68bp(+1.1bp)",
+   "모델 포지셔닝: 단기물 강한 확대 · 달러 강한 노출 확대 · 우량 크레딧 확대 · 초장기 30년 선호 · 3-10년 커브 플래트너",
+   "주요 일정: 12/9 FOMC 금리 결정 (한국시간 12/10 새벽), 12/10 소비자물가(CPI), 12/23 개인소비지출(PCE)"
+  ],
+  "sections": [
+   {
+    "sector": "채권·금리",
+    "view": "강세",
+    "headline": "국고채 강세 마감, 커브 불 플래트닝",
+    "summary": "국고채 금리는 간밤 美 국채 10년물 7.0bp 하락에 연동 속 전 구간 하락 마감(강세).",
+    "points": [
+     "금리: 1년 3.707%(-0.7bp), 3년 3.704%(-3.7bp), 5년 3.778%(-3.8bp), 10년 3.878%(-5.1bp), 30년 3.984%(-3.9bp)",
+     "주간 누적: 3년 +3.0bp, 10년 +3.7bp",
+     "커브: 3/10년 17.4bp(-1.4bp) · 10/30년 10.6bp(+1.2bp)",
+     "단기: CD 91일 3.41%(+0.0bp), 기준금리(3.25%) 대비 +16bp",
+     "IRS 3년(모델) 3.777%, 스와프 스프레드 +7.3bp",
+     "BEI 10년 276bp",
+     "보도 언급 재료: 금통위·한은 통화정책(8건), 연준 통화정책(6건), 환율 변동성(4건), 美 고용 지표(2건)"
+    ],
+    "bond": "장기물 강세 지속 시 커브 플래트닝 압력 확대. 초장기 구간 수요 여부가 관건.",
+    "watch": [
+     "12/9 FOMC 금리 결정 (한국시간 12/10 새벽)",
+     "12/10 소비자물가(CPI)",
+     "12/15 생산자물가(PPI)"
+    ],
+    "action": null
+   },
+   {
+    "sector": "크레딧",
+    "view": "약세",
+    "headline": "AA- 3년 스프레드 68bp, 확대",
+    "summary": "회사채 스프레드 확대. AA- 3년 67.5bp(+1.1bp), BBB- 3년 650.1bp(+0.6bp) 기록.",
+    "points": [
+     "AA- 3년 67.5bp(+1.1bp)",
+     "BBB- 3년 650.1bp(+0.6bp)",
+     "우량-비우량 격차 583bp"
+    ],
+    "bond": "크레딧 스프레드 안정. 국고 대비 캐리 확보 목적의 우량물 편입 유효. 연말 북클로징으로 발행·수요 모두 위축되는 구간이며 연초 효과(1월 기관 자금 집행) 기대는 유효.",
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "해외·미국",
+    "view": "강세",
+    "headline": "美 국채 강세, 10년 5.01%(-7.0bp)",
+    "summary": "美 국채 금리 하락 마감. 2년 4.79%(-7.0bp), 10년 5.01%(-7.0bp).",
+    "points": [
+     "2/10년 스프레드 22bp",
+     "주간 누적 10년 +7.0bp",
+     "정책금리 상단 4.00%",
+     "한미 10년 금리차 -113bp"
+    ],
+    "bond": "美 금리 방향은 익일 국고채 장기물에 높은 상관으로 전이. 한미 금리차와 환헤지 비용 동반 점검 필요.",
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "주식",
+    "view": "보합",
+    "headline": "코스피 5,223.94pt(-0.34%)",
+    "summary": "코스피 -0.34% 하락 마감, 주간 +0.05%. S&P500 -1.02%.",
+    "points": [
+     "코스피 5,223.94pt(-0.34%, 12/7)",
+     "S&P500 7,222.54pt(-1.02%, 12/7)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "외환",
+    "view": "원화 강세",
+    "headline": "원/달러 1,317.3원(-3.7원)",
+    "summary": "원/달러 환율 1,317.3원 마감(-0.28%). 달러인덱스 -0.21%.",
+    "points": [
+     "원/달러 1,317.3원, 1년래 최저",
+     "달러인덱스 104.68(-0.21%)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "원자재",
+    "view": "하락",
+    "headline": "WTI $81.20(-2.35%)",
+    "summary": "WTI 배럴당 $81.20(-2.35%), 금 $3,808.8(+0.67%) 기록.",
+    "points": [
+     "WTI $81.20(-2.35%)",
+     "금 $3,808.8(+0.67%)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "전략",
+    "view": "모델 뷰",
+    "headline": "포지셔닝: 단기물 강한 확대 · 달러 강한 노출 확대 · 우량 크레딧 확대 · 초장기 30년 선호 · 3-10년 커브 플래트너",
+    "summary": "리스크 버짓 50%(감액 요인: FOMC 금리  D-1, 미국 CPI D-2, 주식 급락). 모델 기준 주요 포지션은 아래와 같음.",
+    "points": [
+     "단기물 (CP·전단채·CD): 강한 확대 (확신도 보통) — 3-10년 금리차 17bp로 평평: 기간 프리미엄 부족, 단기 운용 유리",
+     "환노출 (달러): 강한 노출 확대 (확신도 높음) — 원/달러 1년 평균 대비 -1.9σ: 저점권, 달러 매수 여지",
+     "크레딧 (AA- 우량): 확대 (확신도 보통) — AA- 3년 스프레드 67bp(+0.9σ): 과거 대비 넓음, 보상 충분",
+     "초장기 (10-30년): 30년 선호 (확신도 보통) — 10-30년 금리차 11bp(+1.5σ): 30년이 상대적으로 쌈"
+    ],
+    "bond": null,
+    "watch": [
+     "5bp 하회 시 강한 확대 뷰 재검토(손절 기준)",
+     "1,283원 하회 시 강한 노출 확대 뷰 재검토(손절 기준)"
+    ],
+    "action": "캐리·롤다운 기준 2년 이상 구간 중 국고 20년이 3개월 23.4bp로 가장 높음."
+   }
+  ],
+  "releases": [
+   {
+    "date": "2026-12-04",
+    "name": "고용보고서",
+    "result": "",
+    "reaction": "美 2년 -7.0bp, 美 10년 -7.0bp, 익일 국고 3년 -3.7bp",
+    "implication": "금리 급락. 시장은 비둘기파적으로 해석."
+   }
+  ],
+  "new_events": [],
+  "what": [
+   "금리: 1년 3.707%(-0.7bp), 3년 3.704%(-3.7bp), 5년 3.778%(-3.8bp), 10년 3.878%(-5.1bp), 30년 3.984%(-3.9bp)",
+   "주간 누적: 3년 +3.0bp, 10년 +3.7bp",
+   "커브: 3/10년 17.4bp(-1.4bp) · 10/30년 10.6bp(+1.2bp)",
+   "단기: CD 91일 3.41%(+0.0bp), 기준금리(3.25%) 대비 +16bp",
+   "IRS 3년(모델) 3.777%, 스와프 스프레드 +7.3bp",
+   "BEI 10년 276bp",
+   "연준 보도자료: Federal Reserve Board announces approval of application by First Bancorp",
+   "연준 보도자료: Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure"
+  ],
+  "why": [],
+  "analogs": [],
+  "scenarios": [],
+  "holders": [],
+  "watch": [
+   "12/9 FOMC 금리 결정 (한국시간 12/10 새벽)",
+   "12/10 소비자물가(CPI)",
+   "12/15 생산자물가(PPI)",
+   "12/16 소매판매",
+   "12/16 산업생산",
+   "12/17 주택착공"
+  ],
+  "sources": [
+   {
+    "title": "한국은행 경제통계시스템(ECOS)",
+    "url": "https://ecos.bok.or.kr"
+   },
+   {
+    "title": "FRED(세인트루이스 연준)",
+    "url": "https://fred.stlouisfed.org"
+   },
+   {
+    "title": "공공데이터포털 금융위원회 채권시세",
+    "url": "https://www.data.go.kr"
+   }
+  ],
+  "mode": "data",
+  "press": [
+   {
+    "title": "Treasuries Hold Jobs-Report Gains Amid Pressure on Tech Shares",
+    "source": "Bloomberg.com",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVldLNlp3eDRkTjE4aHVXRW84N1lLY0xXZHJhUnZ0VlpzcEJIcVBsa0FyOW9fWXN0M3c2UHEtSGRPaWFramVOZm8zNWtkbTZoTmZqU2ZaUi0wNUZPNWxLUDFCaDl2NzlnN3VWczhQR1hSSkRhUTJxZWpKQ2RVcXRNWlh6bGFHWElNQ3pHSlcxZGc0X1FOME8yaFdtTnFyRENDZ2VhenRyY0NuTkxVWGJmTFlNbw?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-08 05:35"
+   },
+   {
+    "title": "Trump Administration Shines a Light on an ‘Intriguing’ Fed-Treasury Idea",
+    "source": "Bloomberg.com",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOVlVajRPZXByMlQzUnZ1RlRZNVk1enJVNG9YOWt0RHlMZ1RFSDdiT1M0VEMxRkl1bzZDV0VvOXpfaDBHcWZ0STJld1lLT1ZTbHR6eUhQVlIwTHJtWXg2ODZwU2VQOHl3ODVZWVE1NE5UT3hhN2VPMmplREo1eVdNWm43LWNjRlFxMnZQeDJ0OHdGd044Z2I1X3Vta3RJTTNIcmZOeVQyTW1HYkVSUHZjUnJrYnJDQ0xrZUVUdTJtVXBYZw?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-08 07:43"
+   },
+   {
+    "title": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+    "source": "CNBC",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZW9aazM5Mmc2ZjIzd1p5eHc4N0w3ZGNKd3R2LU5VLTczTmJ6bmpvSlJBRTdIRUgwOUEwNFA2M1hvcmNlTDdwWEU1X3ZCaTFzdGRSZXRPbERjVm1kc012V1RkZ0RkMnIxM21PM3dQUXVicFdNWDE2VlB5bWFrYXhkaHJOQTfSAYoBQVVfeXFMUFdkMkJya3h6X3hNYkJjdmtuSmJDd29IQzh3SF9JN0pnVXZGXzdhOWlWS0NOcUxJQ2V4U2xUNk93d0xMdUx6dDdCZmxNT0szQWZ6SkdNQUtBTUl4emg1anljd0lXNXZBSEduYm5WVmhRbzI2dVd1ZTJJZ1lJS1ZnVWp6Q09EQzZpcktn?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-08 01:22"
+   },
+   {
+    "title": "[채권-마감] 강세 플래트닝…外人 매도보다 주가 하락 주시",
+    "source": "연합인포맥스",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1fN05RMjd4NG9HcTBObFQ4RUtDWDhTMkkzc3RFc1lhS2RRdHBfUVR6M19yTWg0ekhnNkFNOUlfdURyUExqckg5MVJVc1JvYkpKeUJEdk9Dd3ROWmY5RTNLc05yNWs5eTUzTFhsYWowQlk?oc=5",
+    "lang": "ko",
+    "q": "국고채 금리 마감",
+    "date": "2026-12-07 18:53"
+   },
+   {
+    "title": "강세도 약세도 가파르다…서울채권시장 흔드는 국고채 30년물 |",
+    "source": "연합인포맥스",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA4bWR0LXk1UFhDSnVzeUhqa2RoRkM5Q2RoMHdqTFZKOXJsa0toNk9VY2NTRG80WFYxdlpsak5HYU5aR1pXNUlkWldPWGNjSEZKUzZTMEJ0UHBUc2I2VTJZUkJQUnJNNFFGNWJzOXRqVUFqRWJl?oc=5",
+    "lang": "ko",
+    "q": "채권시장 국고채",
+    "date": "2026-12-07 10:53"
+   },
+   {
+    "title": "코스피·外人에 연동…국고 3년 0.1bp↑",
+    "source": "연합인포맥스",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjdVhYTGlUSVRJd281SzV0eDlVSHpobjNsREVQa0hPcVMxclZqQk5xaEM0d1o2ZVdQNnRpak9pNnJkSm9NMXh1MzZXRGpLTC12ZnBoTXhkSGp4VktJYmVQTG1zb2JmbElFbzV5OU16WF8?oc=5",
+    "lang": "ko",
+    "q": "채권시장 국고채",
+    "date": "2026-12-07 13:14"
+   },
+   {
+    "title": "국채선물 강보합 출발…美 금리 연동 속 외국인 순매도",
+    "source": "연합인포맥스",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wa25NNS1pVEVSMDR3VTBLbWotTDhBeDNmZDVQeEJ4dFozSExoTnRxZ0tPTVp3UkF1d1pEVC02cm1rVDhsdHVPU0dfYWJqWG16MW1uYTR2RE9KdHhhZW9WQzdZLS1EMDNnaUxGTWN4SlA?oc=5",
+    "lang": "ko",
+    "q": "채권시장 국고채",
+    "date": "2026-12-07 11:09"
+   },
+   {
+    "title": "'WGBI 편입 후 KTB의 도약'…재경부·연합인포맥스, 8일 국채 컨퍼런스",
+    "source": "연합인포맥스",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FX195WC1rSmQwXzFoSld3OUJ6blczcWVveGoxVkRybTZJZW5wRWFnbnYxeWg2Zk04cTJKZTJKMFRMVUtFX2JXR21RbllBMUtpRy1lWi1paC1FM3VwSzlmMlE3SkJST1hhanpnSHNYdkw?oc=5",
+    "lang": "ko",
+    "q": "채권시장 국고채",
+    "date": "2026-12-07 12:00"
+   }
+  ],
+  "press_themes": [
+   {
+    "theme": "금통위·한은 통화정책",
+    "n": 8,
+    "ex": {
+     "title": "김진일 금통위원 \"미국 연준처럼 금통위 회의 줄일 필요 없어\"",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE96UG9xV0pXWXk3cTJ3STcybnpzM210NWpqb24wcnpVTDJzQTAtOTQyVnhsRlNuZnM0QXVzYm1CZjB3ZG9LS2RrSDJuLXFyaXc4aUJBZVdqcW5fYXNXcWY2MtIBYEFVX3lxTE96UG9xV0pXWXk3cTJ3STcybnpzM210NWpqb24wcnpVTDJzQTAtOTQyVnhsRlNuZnM0QXVzYm1CZjB3ZG9LS2RrSDJuLXFyaXc4aUJBZVdqcW5fYXNXcWY2Mg?oc=5"
+    }
+   },
+   {
+    "theme": "연준 통화정책",
+    "n": 6,
+    "ex": {
+     "title": "Trump Administration Shines a Light on an ‘Intriguing’ Fed-Treasury Idea",
+     "source": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOVlVajRPZXByMlQzUnZ1RlRZNVk1enJVNG9YOWt0RHlMZ1RFSDdiT1M0VEMxRkl1bzZDV0VvOXpfaDBHcWZ0STJld1lLT1ZTbHR6eUhQVlIwTHJtWXg2ODZwU2VQOHl3ODVZWVE1NE5UT3hhN2VPMmplREo1eVdNWm43LWNjRlFxMnZQeDJ0OHdGd044Z2I1X3Vta3RJTTNIcmZOeVQyTW1HYkVSUHZjUnJrYnJDQ0xrZUVUdTJtVXBYZw?oc=5"
+    }
+   },
+   {
+    "theme": "환율 변동성",
+    "n": 4,
+    "ex": {
+     "title": "\"미국 금리 올려도 환율 안정…연말 코스피 5,500 전망\"",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnR2QzS3NnaDVVb2ExNHpvLUxySTRQZXU1WVdCM29mSmllQTVycXpFbTFPb1RNUnJtNzR4bm9RSWJpSWN3VU1ra3hRWmVidW05WHJIXzBHOUJNTDVhalFPM9IBYEFVX3lxTFBnR2QzS3NnaDVVb2ExNHpvLUxySTRQZXU1WVdCM29mSmllQTVycXpFbTFPb1RNUnJtNzR4bm9RSWJpSWN3VU1ra3hRWmVidW05WHJIXzBHOUJNTDVhalFPMw?oc=5"
+    }
+   },
+   {
+    "theme": "美 고용 지표",
+    "n": 2,
+    "ex": {
+     "title": "Treasuries Hold Jobs-Report Gains Amid Pressure on Tech Shares",
+     "source": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVldLNlp3eDRkTjE4aHVXRW84N1lLY0xXZHJhUnZ0VlpzcEJIcVBsa0FyOW9fWXN0M3c2UHEtSGRPaWFramVOZm8zNWtkbTZoTmZqU2ZaUi0wNUZPNWxLUDFCaDl2NzlnN3VWczhQR1hSSkRhUTJxZWpKQ2RVcXRNWlh6bGFHWElNQ3pHSlcxZGc0X1FOME8yaFdtTnFyRENDZ2VhenRyY0NuTkxVWGJmTFlNbw?oc=5"
+    }
+   },
+   {
+    "theme": "연말 수급",
+    "n": 2,
+    "ex": {
+     "title": "\"미국 금리 올려도 환율 안정…연말 코스피 5,500 전망\"",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBnR2QzS3NnaDVVb2ExNHpvLUxySTRQZXU1WVdCM29mSmllQTVycXpFbTFPb1RNUnJtNzR4bm9RSWJpSWN3VU1ra3hRWmVidW05WHJIXzBHOUJNTDVhalFPM9IBYEFVX3lxTFBnR2QzS3NnaDVVb2ExNHpvLUxySTRQZXU1WVdCM29mSmllQTVycXpFbTFPb1RNUnJtNzR4bm9RSWJpSWN3VU1ra3hRWmVidW05WHJIXzBHOUJNTDVhalFPMw?oc=5"
+    }
+   },
+   {
+    "theme": "외국인 국채선물 매도",
+    "n": 1,
+    "ex": {
+     "title": "국채선물 강보합 출발…美 금리 연동 속 외국인 순매도",
+     "source": "연합인포맥스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wa25NNS1pVEVSMDR3VTBLbWotTDhBeDNmZDVQeEJ4dFozSExoTnRxZ0tPTVp3UkF1d1pEVC02cm1rVDhsdHVPU0dfYWJqWG16MW1uYTR2RE9KdHhhZW9WQzdZLS1EMDNnaUxGTWN4SlA?oc=5"
+    }
+   }
+  ],
+  "press_view": "최근 2일 Bloomberg.com, CNBC, 뉴스1, 뉴시스, 매일경제 등 33건의 보도 기준, 주요 재료로 금통위·한은 통화정책, 연준 통화정책, 환율 변동성 언급.",
+  "data_date": "2026-12-07",
+  "written": "2026-12-08 08:18",
+  "model": "claude-sonnet-5-5",
+  "triggers": [
+   "한국 기준금리 11/26: 3.0% → 3.25%"
+  ]
+ },
+ {
   "headline": "국고채 강세, 커브 평행 이동 · 3년 3.741%(-2.5bp)",
   "summary": "국고채 금리는 국내 증시 약세(-5.01%)에 따른 안전자산 선호 속 전 구간 하락 마감(강세). 3년물 3.741%, 10년물 3.929% 기록. 3/10년 스프레드 18.8bp(-0.2bp)로 평행 이동. 언론 보도에서는 환율 변동성·美 고용 지표이 재료로 지목됨(연합인포맥스 등).",
   "key": [
