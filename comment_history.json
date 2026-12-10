@@ -1,5 +1,303 @@
 [
  {
+  "headline": "국고채 강세, 커브 불 플래트닝 · 3년 3.640%(-4.2bp)",
+  "summary": "국고채 금리는 뚜렷한 방향성 재료 부재 속 수급 장세 속 전 구간 하락 마감(강세). 3년물 3.640%, 10년물 3.776% 기록. 3/10년 스프레드 13.6bp(-2.5bp)로 불 플래트닝. 언론 보도에서는 연준 통화정책·환율 변동성이 재료로 지목됨(Reuters 등).",
+  "key": [
+   "국고 3년 3.640%(-4.2bp), 10년 3.776%(-6.7bp): 전 구간 강세",
+   "보도 해석: 최근 2일 Bloomberg, CNBC, CNBC Africa, Reuters, 뉴스1 등 40건의 보도 기준, 주요 재료로 연준 통화정책, 환율 변동성, 금통위·한은 통화정책 언급.",
+   "커브 불 플래트닝: 3/10년 13.6bp(-2.5bp) · 크레딧 AA- 67bp(+0.1bp)",
+   "모델 포지셔닝: 단기물 강한 확대 · 달러 강한 노출 확대 · 초장기 30년 선호 · 우량 크레딧 확대 · 3-5-10 바벨",
+   "주요 일정: 12/10 소비자물가(CPI), 12/23 개인소비지출(PCE)"
+  ],
+  "sections": [
+   {
+    "sector": "채권·금리",
+    "view": "강세",
+    "headline": "국고채 강세 마감, 커브 불 플래트닝",
+    "summary": "국고채 금리는 뚜렷한 방향성 재료 부재 속 수급 장세 속 전 구간 하락 마감(강세).",
+    "points": [
+     "금리: 1년 3.681%(-1.4bp), 3년 3.640%(-4.2bp), 5년 3.663%(-6.7bp), 10년 3.776%(-6.7bp), 30년 3.891%(-7.9bp)",
+     "주간 누적: 3년 -9.9bp, 10년 -15.4bp",
+     "커브: 3/10년 13.6bp(-2.5bp), 1년래 최저 · 10/30년 11.5bp(-1.2bp)",
+     "단기: CD 91일 3.41%(+0.0bp), 기준금리(3.25%) 대비 +16bp",
+     "IRS 3년(모델) 3.720%, 스와프 스프레드 +8.0bp",
+     "BEI 10년 276bp",
+     "보도 언급 재료: 연준 통화정책(18건), 환율 변동성(8건), 금통위·한은 통화정책(3건), 美 국채 금리 하락(2건)"
+    ],
+    "bond": "장기물 강세 지속 시 커브 플래트닝 압력 확대. 초장기 구간 수요 여부가 관건.",
+    "watch": [
+     "12/10 소비자물가(CPI)",
+     "12/15 생산자물가(PPI)",
+     "12/16 소매판매"
+    ],
+    "action": null
+   },
+   {
+    "sector": "크레딧",
+    "view": "보합",
+    "headline": "AA- 3년 스프레드 67bp, 보합",
+    "summary": "회사채 스프레드 보합. AA- 3년 67.4bp(+0.1bp), BBB- 3년 650.0bp(+0.0bp) 기록.",
+    "points": [
+     "AA- 3년 67.4bp(+0.1bp)",
+     "BBB- 3년 650.0bp(+0.0bp)",
+     "우량-비우량 격차 583bp"
+    ],
+    "bond": "크레딧 스프레드 안정. 국고 대비 캐리 확보 목적의 우량물 편입 유효. 연말 북클로징으로 발행·수요 모두 위축되는 구간이며 연초 효과(1월 기관 자금 집행) 기대는 유효.",
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "해외·미국",
+    "view": "보합",
+    "headline": "美 국채 보합, 10년 5.01%(+0.0bp)",
+    "summary": "美 국채 금리 보합권 마감. 2년 4.83%(+4.0bp), 10년 5.01%(+0.0bp).",
+    "points": [
+     "2/10년 스프레드 18bp",
+     "주간 누적 10년 -5.0bp",
+     "정책금리 상단 4.00%",
+     "한미 10년 금리차 -123bp"
+    ],
+    "bond": "美 금리 방향은 익일 국고채 장기물에 높은 상관으로 전이. 한미 금리차와 환헤지 비용 동반 점검 필요.",
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "주식",
+    "view": "약세",
+    "headline": "코스피 5,260.88pt(-1.27%)",
+    "summary": "코스피 -1.27% 하락 마감, 주간 -1.64%. S&P500 +0.01%.",
+    "points": [
+     "코스피 5,260.88pt(-1.27%, 12/9)",
+     "S&P500 7,258.07pt(+0.01%, 12/9)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "외환",
+    "view": "보합",
+    "headline": "원/달러 1,318.0원(+0.8원)",
+    "summary": "원/달러 환율 1,318.0원 마감(+0.06%). 달러인덱스 -0.15%.",
+    "points": [
+     "원/달러 1,318.0원",
+     "달러인덱스 104.58(-0.15%)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "원자재",
+    "view": "보합",
+    "headline": "WTI $82.28(-0.01%)",
+    "summary": "WTI 배럴당 $82.28(-0.01%), 금 $3,845.1(+1.26%) 기록.",
+    "points": [
+     "WTI $82.28(-0.01%)",
+     "금 $3,845.1(+1.26%)"
+    ],
+    "bond": null,
+    "watch": [],
+    "action": null
+   },
+   {
+    "sector": "전략",
+    "view": "모델 뷰",
+    "headline": "포지셔닝: 단기물 강한 확대 · 달러 강한 노출 확대 · 초장기 30년 선호 · 우량 크레딧 확대 · 3-5-10 바벨",
+    "summary": "리스크 버짓 80%(감액 요인: 미국 CPI D-0, 주식 급락). 모델 기준 주요 포지션은 아래와 같음.",
+    "points": [
+     "단기물 (CP·전단채·CD): 강한 확대 (확신도 보통) — 3-10년 금리차 14bp로 평평: 기간 프리미엄 부족, 단기 운용 유리",
+     "환노출 (달러): 강한 노출 확대 (확신도 보통) — 원/달러 1년 평균 대비 -1.8σ: 저점권, 달러 매수 여지",
+     "초장기 (10-30년): 30년 선호 (확신도 보통) — 10-30년 금리차 12bp(+1.5σ): 30년이 상대적으로 쌈",
+     "크레딧 (AA- 우량): 확대 (확신도 보통) — AA- 3년 스프레드 67bp(+0.9σ): 과거 대비 넓음, 보상 충분"
+    ],
+    "bond": null,
+    "watch": [
+     "5bp 하회 시 강한 확대 뷰 재검토(손절 기준)",
+     "1,283원 하회 시 강한 노출 확대 뷰 재검토(손절 기준)"
+    ],
+    "action": "캐리·롤다운 기준 2년 이상 구간 중 국고 20년이 3개월 24.8bp로 가장 높음."
+   }
+  ],
+  "releases": [
+   {
+    "date": "2026-12-09",
+    "name": "FOMC 금리 결정 (한국시간 12/10 새벽)",
+    "result": "정책금리 상단 4.00% 동결",
+    "reaction": "반응 데이터 대기",
+    "implication": "금리 반응 제한적. 컨센서스 부합으로 해석."
+   }
+  ],
+  "new_events": [],
+  "what": [
+   "금리: 1년 3.681%(-1.4bp), 3년 3.640%(-4.2bp), 5년 3.663%(-6.7bp), 10년 3.776%(-6.7bp), 30년 3.891%(-7.9bp)",
+   "주간 누적: 3년 -9.9bp, 10년 -15.4bp",
+   "커브: 3/10년 13.6bp(-2.5bp), 1년래 최저 · 10/30년 11.5bp(-1.2bp)",
+   "단기: CD 91일 3.41%(+0.0bp), 기준금리(3.25%) 대비 +16bp",
+   "IRS 3년(모델) 3.720%, 스와프 스프레드 +8.0bp",
+   "BEI 10년 276bp",
+   "연준 보도자료: Federal Reserve issues FOMC statement",
+   "연준 보도자료: Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting "
+  ],
+  "why": [],
+  "analogs": [],
+  "scenarios": [],
+  "holders": [],
+  "watch": [
+   "12/10 소비자물가(CPI)",
+   "12/15 생산자물가(PPI)",
+   "12/16 소매판매",
+   "12/16 산업생산",
+   "12/17 주택착공",
+   "12/18 미시간대 소비자심리"
+  ],
+  "sources": [
+   {
+    "title": "한국은행 경제통계시스템(ECOS)",
+    "url": "https://ecos.bok.or.kr"
+   },
+   {
+    "title": "FRED(세인트루이스 연준)",
+    "url": "https://fred.stlouisfed.org"
+   },
+   {
+    "title": "공공데이터포털 금융위원회 채권시세",
+    "url": "https://www.data.go.kr"
+   }
+  ],
+  "mode": "data",
+  "press": [
+   {
+    "title": "한미 금리차 다시 1%p…한은 내년에도 긴축 기조 이어갈 듯",
+    "source": "연합뉴스",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sdFNXYVRHZG93TzBjQi1PUWhrZVFLQTIzTV93SEU4dUVvblRoa0ltQmVjZnJRZ0ZPRGJIVkgwN1ZRQm9iUGJPOWFjbFRuRmZZa1A2WnVSZkdjekHSAWBBVV95cUxPZkZpMmsybW9naVVQS3BoT2xfWVVSYjN5STZkMG41SDlheHJQRHFBaTM1R2lEc2pUWW1TUXVlcXJfZVE2dmVBQko4MTdQMWJwNW9Db2FWUk9SSW1RNUs4c2g?oc=5",
+    "lang": "ko",
+    "q": "한국은행 금통위 기준금리",
+    "date": "2026-12-10 06:49"
+   },
+   {
+    "title": "VIEW Fed unanimously raises rates; Treasury yields pull back",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYm1zeERaeTgxcy1oSkRKMVhxRGlVYlBiOFVJZUpuM2VzWWRreW9xZnc2VUpudnExUHpRV2lrd3cwNHUzZUdfaUdmai1qMkNSS2dDTDdTRkR5M0RfcUR1UGdnNDA1X05IVm1zWnVRYVhzSDdic2htVVlYSWlRaE9PdFVTdDVFWU9PVU5pVVl0Uk51bk5zXzg3ajNmaw?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 07:21"
+   },
+   {
+    "title": "US stocks end flat, yields fall after Fed hikes; Nvidia up after hours",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPa1pEQXRRWEVodDc3WlRrYVQ4YnZrcWoyd2tMYW1CYXdiZklmVEVEVU9QdjRZM01xbnA2VjNmLWhRQkFFeTBxaFBoVXdadlgxS0RwYk5ZSjZoX0FKU0c0dGpFRGF1MkExNXg2d25XWTBwU1RGSi1tX1J4azllVWVsb01sUQ?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 07:43"
+   },
+   {
+    "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 06:29"
+   },
+   {
+    "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 09:00"
+   },
+   {
+    "title": "Short-End Treasuries Fall as Fed Hikes Rates, Signals More",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbV9aSDh5U3QxLXJ6ZjFPcl91Nkp6ZGZRUlEzV1FkcENRVUcyWEZEVHo0SUxCaHJqbFVadHBwVndhT3ZDelBYVHJod3F0OWZ0UXFrM3NEYUdNX0dLa1RzQS1OMlQtaU95X3EwLWxKSXFmSERFdHFwNlBIWWQxZG1uVnFmOXg5bW5NOGJYSDVmVTh0QTJrS2gya1R2Q1VEeXpZR28zak1pM2FmMTRl?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 07:10"
+   },
+   {
+    "title": "Treasuries Gain as Traders Eye AI Risks Before Fed Decision",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNN09yNE1lb19QMTNuSDJmOU5IOEtaOGFLOGlFd3dXZ2RIRl9lbG1PVUpWRnhQWDA4dlRsT3VwYlp6eEZaN1pCSVl3V0tIcW9OOTZqOGdrNTZVc3gwaDU4dzh5WUE4c3pnbngxd0VpdHpCWVdGMW5QeEd4ZjV5WF9iQUNoMkRobTNTV0ZKNkIzX3g4NkhWbVBWcUUyTlZpNV9fU0drbEhodTJTUS1wZGZvU0s5Yw?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 01:51"
+   },
+   {
+    "title": "US Stock Futures Rise After Fed Hike, Nvidia Gains: Markets Wrap",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONWQwZnRLUEM4RmN1UGtCN19Vc3EtLWlzVzVReXQ4VEhsRXZxUmZjX2dXMUxQZ0d4bklsSmRzUUxQY0tVRy1wT1RvS3MwNDlTT2FIRXBpNHpyRXp0V2JMMk9reEk4SEtPaVEtbzc2NzNZTmJad3hRVG5Kb3VjNF9nN09SUjBpaWcxaGtqR2xfcDlsS1J3?oc=5",
+    "lang": "en",
+    "q": "Treasury yields",
+    "date": "2026-12-10 08:05"
+   }
+  ],
+  "press_themes": [
+   {
+    "theme": "연준 통화정책",
+    "n": 18,
+    "ex": {
+     "title": "VIEW Fed unanimously raises rates; Treasury yields pull back",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYm1zeERaeTgxcy1oSkRKMVhxRGlVYlBiOFVJZUpuM2VzWWRreW9xZnc2VUpudnExUHpRV2lrd3cwNHUzZUdfaUdmai1qMkNSS2dDTDdTRkR5M0RfcUR1UGdnNDA1X05IVm1zWnVRYVhzSDdic2htVVlYSWlRaE9PdFVTdDVFWU9PVU5pVVl0Uk51bk5zXzg3ajNmaw?oc=5"
+    }
+   },
+   {
+    "theme": "환율 변동성",
+    "n": 8,
+    "ex": {
+     "title": "[외환] 원/달러 환율 0.3원 내린 1,319.9원(15:30 기준가)",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YSnR6a0U1UFRxSjhaRE1xNUZXbmpBSmJ0dldIdlhkX0FNQnpYQ2puSm1nWkdqZnJoMUpyWGVGRkRhNFA4NG9uc29JNlBhSk5PMXU5cXpJYlg3WmPSAWBBVV95cUxPRm9LQTZxYWxmTzJpS1VaWGhMQjIzT3puWGxDNkRGbXcyM1EwSnplWFhMaFBDWV9XRy03VFdtdHNNc25NZ0tLY0Z6NFNpbUY1Y3A1TUQybXFvWlpUcjByVEw?oc=5"
+    }
+   },
+   {
+    "theme": "금통위·한은 통화정책",
+    "n": 3,
+    "ex": {
+     "title": "한미 금리차 다시 1%p…한은 내년에도 긴축 기조 이어갈 듯",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sdFNXYVRHZG93TzBjQi1PUWhrZVFLQTIzTV93SEU4dUVvblRoa0ltQmVjZnJRZ0ZPRGJIVkgwN1ZRQm9iUGJPOWFjbFRuRmZZa1A2WnVSZkdjekHSAWBBVV95cUxPZkZpMmsybW9naVVQS3BoT2xfWVVSYjN5STZkMG41SDlheHJQRHFBaTM1R2lEc2pUWW1TUXVlcXJfZVE2dmVBQko4MTdQMWJwNW9Db2FWUk9SSW1RNUs4c2g?oc=5"
+    }
+   },
+   {
+    "theme": "美 국채 금리 하락",
+    "n": 2,
+    "ex": {
+     "title": "US stocks end flat, yields fall after Fed hikes; Nvidia up after hours",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPa1pEQXRRWEVodDc3WlRrYVQ4YnZrcWoyd2tMYW1CYXdiZklmVEVEVU9QdjRZM01xbnA2VjNmLWhRQkFFeTBxaFBoVXdadlgxS0RwYk5ZSjZoX0FKU0c0dGpFRGF1MkExNXg2d25XWTBwU1RGSi1tX1J4azllVWVsb01sUQ?oc=5"
+    }
+   },
+   {
+    "theme": "비둘기파적 해석",
+    "n": 1,
+    "ex": {
+     "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5"
+    }
+   },
+   {
+    "theme": "매파적 해석",
+    "n": 1,
+    "ex": {
+     "title": "코스피 하락 속 국고채 금리 혼조…매파 FOMC 경계",
+     "source": "연합인포맥스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA1SmxHaFhnTWxaUjFFbWI4SE16OTNmYzVXMG1MQlNTeUE1TWg2MllqSEZncVdYWkRwMk95UWJhLTlCNkFRcHB4M1JlSjg5SnlkbkVvLTNTYlcxUkQzblFrdFZjdmRYX19hcUlyY0lJdjQ?oc=5"
+    }
+   }
+  ],
+  "press_view": "최근 2일 Bloomberg, CNBC, CNBC Africa, Reuters, 뉴스1 등 40건의 보도 기준, 주요 재료로 연준 통화정책, 환율 변동성, 금통위·한은 통화정책 언급.",
+  "data_date": "2026-12-10",
+  "written": "2026-12-10 09:19",
+  "model": "claude-sonnet-5-5",
+  "triggers": [
+   "콜금리(1일) 12/08: 하루 -13.9bp (최근 1년 평소 변동폭의 3.7배)",
+   "한국 기준금리 11/26: 3.0% → 3.25%"
+  ]
+ },
+ {
   "headline": "국고채 강세, 커브 불 플래트닝 · 3년 3.682%(-2.2bp)",
   "summary": "국고채 금리는 뚜렷한 방향성 재료 부재 속 수급 장세 속 전 구간 하락 마감(강세). 3년물 3.682%, 10년물 3.843% 기록. 3/10년 스프레드 16.1bp(-1.3bp)로 불 플래트닝. 언론 보도에서는 연준 통화정책·환율 변동성이 재료로 지목됨(연합인포맥스 등).",
   "key": [
