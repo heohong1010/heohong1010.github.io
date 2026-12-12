@@ -1,5 +1,9 @@
 {
  "price_probe": {
+  "GetBondSecuritiesInfoService_V2/getBondPriceInfo_V2 20261211": "{\"response\":{\"header\":{\"resultCode\":\"00\",\"resultMsg\":\"NORMAL SERVICE.\"},\"body\":{\"numOfRows\":1,\"pageNo\":1,\"totalCount\":0,\"items\":{\"item\":[]}}}}",
+  "GetBondSecuritiesInfoService_V2/getBondPriceInfo 20261211": null,
+  "service/GetBondSecuritiesInfoService_V2/getBondPriceInfo_V2 20261211": null,
+  "service/GetBondSecuritiesInfoService/getBondPriceInfo 20261211": null,
   "GetBondSecuritiesInfoService_V2/getBondPriceInfo_V2 20261210": "{\"response\":{\"header\":{\"resultCode\":\"00\",\"resultMsg\":\"NORMAL SERVICE.\"},\"body\":{\"numOfRows\":1,\"pageNo\":1,\"totalCount\":310,\"items\":{\"item\":[{\"basDt\":\"20261210\",\"srtnCd\":\"C01501DBC\",\"isinCd\":\"KR101501DBC1\",\"itmsNm\":\"국민주택1종21-12\",\"mrktCtg\":\"일반채권\",\"xpYrCnt\":\" \",\"itmsCtg\":\" \",\"clprPrc\":\"10509.7\",\"clprVs\":\"0\",\"clprBnfRt\":\".049\",\"mkpPrc\":\"10509.7\",\"mkpBnfRt\":\".049\",\"hiprPrc\":\"10509.7\",\"hiprBnfRt\":\".049\",\"loprPrc\":\"10509.7\",\"loprBnfRt\":\".049\",\"trqu\":\"200000\",\"trPrc\":\"210194\"}]}}}}"
  },
  "price_sample": [
