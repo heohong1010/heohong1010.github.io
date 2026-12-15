@@ -1,5 +1,50 @@
 [
  {
+  "date": "2026-12-14",
+  "axes": {
+   "dur": {
+    "step": 1,
+    "score": 13.0
+   },
+   "curve": {
+    "step": -1,
+    "score": -10.9
+   },
+   "ultra": {
+    "step": 1,
+    "score": 12.9
+   },
+   "fly": {
+    "step": 0,
+    "score": 1.2
+   },
+   "credit": {
+    "step": 1,
+    "score": 14.9
+   },
+   "hy": {
+    "step": 0,
+    "score": -0.2
+   },
+   "mm": {
+    "step": 2,
+    "score": 36.5
+   },
+   "ust": {
+    "step": 1,
+    "score": 13.3
+   },
+   "fx": {
+    "step": 2,
+    "score": 24.1
+   },
+   "linker": {
+    "step": -1,
+    "score": -10.7
+   }
+  }
+ },
+ {
   "date": "2026-12-11",
   "axes": {
    "dur": {
