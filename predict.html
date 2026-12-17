@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>국고채 10년 방향 예측 기록 | 채권터미널</title>
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:820px;margin:0 auto;padding:20px 16px;color:#1d2329;line-height:1.6}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5b6470;font-size:14px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{border:1px solid #dde3e8;border-radius:8px;padding:10px 12px}.card b{display:block;font-size:20px}.card span{font-size:12px;color:#5b6470}
+.today{border:2px solid #1f5fae;border-radius:10px;padding:14px;margin:14px 0}.today .sig{font-size:24px;font-weight:700}
+.down{color:#1f5fae}.up{color:#c0392b}.flat{color:#5b6470}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{border-bottom:1px solid #e6eaee;padding:6px 8px;text-align:right}th{background:#f4f6f8}td:first-child,th:first-child{text-align:left}
+.note{font-size:13px;color:#5b6470;background:#f7f8fa;border-radius:8px;padding:10px 12px;margin-top:18px}
+a{color:#1f5fae}
+</style></head><body>
+<h1>국고채 10년 방향 예측 기록</h1>
+<div class="sub">장 마감 후 모델이 다음 영업일 금리 방향을 예측하고, 다음 날 실제 결과로 채점합니다. 기록은 매일 자동으로 쌓이며 고치지 않습니다. · <a href="./">채권터미널로</a></div>
+<div id="today" class="today">불러오는 중…</div>
+<div class="cards" id="cards"></div>
+<h3>매일 기록</h3>
+<table><thead><tr><th>기준일</th><th>10년 금리</th><th>예상 변화</th><th>신호</th><th>실제 변화</th><th>결과</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="note" id="model"></div>
+<script>
+fetch('prediction_log.json?'+Date.now()).then(r=>r.json()).then(L=>{
+ const R=L.rows.slice().reverse(), t=R[0], cls=s=>s==='하락'?'down':s==='상승'?'up':'flat';
+ const sigTxt=s=>s==='하락'?'금리 하락 (채권 강세)':s==='상승'?'금리 상승 (채권 약세)':'관망 (예상 변화가 작음)';
+ document.getElementById('today').innerHTML=`<div style="font-size:13px;color:#5b6470">${t.base} 마감 기준 → 다음 영업일 예측</div>
+  <div class="sig ${cls(t.signal)}">${sigTxt(t.signal)}</div><div>예상 변화 ${t.pred_bp>0?'+':''}${t.pred_bp}bp · 기준 금리 ${t.level.toFixed(3)}%</div>`;
+ const S=L.summary, Lk=L.model['잠금시험_2025_2026'];
+ document.getElementById('cards').innerHTML=
+  `<div class="card"><span>실시간 기록 적중률</span><b>${S['적중률']==null?'-':(S['적중률']*100).toFixed(1)+'%'}</b><span>${S['적중']}/${S['신호수']}회 (관망 제외)</span></div>
+   <div class="card"><span>잠금 시험(2025~26) 적중률</span><b>${Lk['적중률']}</b><span>거래한 날 기준</span></div>
+   <div class="card"><span>잠금 시험 연간 성과</span><b>${Lk['연간bp_비용차감']}</b><span>거래비용 차감, 샤프 ${Lk['샤프']}</span></div>
+   <div class="card"><span>기록 시작</span><b>${L.rows[0].base}</b><span>마지막 갱신 ${S['갱신']}</span></div>`;
+ document.getElementById('rows').innerHTML=R.map(r=>`<tr><td>${r.base}</td><td>${r.level.toFixed(3)}%</td>
+  <td>${r.pred_bp>0?'+':''}${r.pred_bp}bp</td><td class="${cls(r.signal)}">${r.signal}</td>
+  <td>${r.actual_bp==null?'대기':(r.actual_bp>0?'+':'')+r.actual_bp+'bp'}</td>
+  <td>${r.hit==null?(r.actual_bp==null?'':'-'):(r.hit?'적중':'빗나감')}</td></tr>`).join('');
+ document.getElementById('model').innerHTML=`<b>모델</b>: ${L.model['모델']}. ${L.model['설명']}.<br>
+  입력: 국고채 커브·스프레드, 미국채(직전 미국 장 마감까지), 환율·주가, FOMC 일정, 기준금리 변경 이후 경과일, 월말.<br>
+  2018~2024년으로 설정을 고른 뒤, 따로 잠가 둔 2025~2026년에 시험했습니다. 다만 학습 기간을 조금만 바꿔도 결과가 흔들려서, 과거 성적은 범위로 표시하고 실제 판단은 아래 실시간 기록으로 합니다. 투자 권유가 아닌 연구 기록입니다.`;
+}).catch(()=>{document.getElementById('today').textContent='아직 기록이 없습니다.'});
+</script>
+</body></html>
