@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 준비
-        run: pip install yfinance pandas --quiet
+        run: pip install yfinance pandas scikit-learn --quiet
       - name: 채권 데이터
         env:
           ECOS_KEY: ${{ secrets.ECOS_KEY }}
@@ -24,6 +24,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOATCOUNTER: ${{ vars.GOATCOUNTER }}
         run: python get_bonds.py
+      - name: 국고채 10년 방향 예측 기록
+        continue-on-error: true
+        run: python quant/predict_daily.py
       - name: 결과 저장
         run: |
           git config user.name "auto-update"
