@@ -8,11 +8,11 @@
    },
    "curve": {
     "step": -1,
-    "score": -11.0
+    "score": -14.9
    },
    "ultra": {
     "step": 1,
-    "score": 14.6
+    "score": 12.5
    },
    "fly": {
     "step": 0,
@@ -32,11 +32,11 @@
    },
    "ust": {
     "step": 0,
-    "score": -0.4
+    "score": -2.2
    },
    "fx": {
     "step": 2,
-    "score": 20.7
+    "score": 20.1
    },
    "linker": {
     "step": 0,
